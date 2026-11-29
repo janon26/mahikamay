@@ -1,25 +1,107 @@
-# mahikamay
-Magical hand drawings out of thin air? Real-time computer vision hand tracking? I'm Jon and you're watching MahiKamay!
+# 🪄 MahiKamay
 
-## Quick start (draft)
+> Draw in the air with your hands.
+
+MahiKamay turns a webcam feed into a magical drawing canvas. MediaPipe tracks your hands in real time, while OpenCV and NumPy turn your index-finger movements into colourful strokes on top of the live camera view.
+
+## What it can do
+
+- Draw with a tracked index fingertip.
+- Smooth fingertip movement to reduce jitter.
+- Change brush size with a left-hand pinch.
+- Select colours with an extended left pinky.
+- Erase with the right index and middle fingers together.
+- Adjust eraser size with the left-hand pinch or `[` and `]`.
+- Undo the last drawing or erasing action.
+- Polish closed triangles, rectangles, circles, and ovals into cleaner shapes.
+- Save drawings as transparent PNG files.
+- Hide or show the hand-tracking skeleton.
+- Remember brush size and selected colour between runs.
+- Restart the application with `R` / `r`.
+
+## Quick start
+
+MahiKamay works best with Python 3.11 or 3.12 because computer-vision packages may lag behind the newest Python releases.
+
 ```bash
 python -m venv .venv
-.venv\Scripts\activate          # Windows
-pip install -r requirements.txt
-python src/main.py               # q = quit, c = clear
 ```
 
-The wand starts **off**. Hold a **right-hand fist** for ~0.7s to toggle it on or off (a ring fills while you hold).
+Activate the environment:
 
-With the wand on (right hand):
-- **Index finger only** draws
-- **Index + middle finger up and pressed together** erases a small circle at the fingertips (a spread peace sign does not erase)
-- **Both hands open (two palms)** held ~1s clears everything
+```powershell
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
+```
 
-**Left hand:** pinch thumb and index together or apart, with the other three fingers folded, to change the brush size. Any other left-hand pose keeps the last size. A dot between your fingertips shows the current size.
+```bash
+# macOS / Linux
+source .venv/bin/activate
+```
 
-**Colours (left hand):** raise **only your pinky** to open a quarter-circle colour menu in the bottom-left corner (red, orange, yellow, green, blue, violet). The menu follows your pinky's angle: parallel to the left edge (straight up) is red, and tilting it right toward the bottom edge goes through orange, yellow, green and blue to violet. Lower the pinky to close the menu; the chosen colour stays. Brush size is paused while the menu is open.
+Install dependencies and launch:
 
-Hover over the **?** in the bottom-left corner of the window to see these instructions.
+```bash
+pip install -r requirements.txt
+python src/main.py
+```
 
-See [PLAN.md](PLAN.md) for the roadmap.
+You need a working webcam and permission for Python to access it.
+
+## Hand controls
+
+The wand starts off. Hold a right-hand fist for about 0.7 seconds to turn it on or off.
+
+| Hand pose | Action |
+| --- | --- |
+| Right fist, held | Toggle the wand |
+| Right index finger only | Draw |
+| Right index + middle fingers together | Erase |
+| Both palms open, held for about 1 second | Clear the canvas |
+| Left thumb + index pinch, with middle/ring/pinky down | Adjust brush size |
+| Same left pinch while erasing | Adjust eraser size |
+| Left pinky extended by itself | Open the colour selector |
+
+For brush and eraser sizing, hold the desired pinch position steady until the confirmation ring completes.
+
+## Keyboard controls
+
+| Key | Action |
+| --- | --- |
+| `Space` | Clear the canvas |
+| `s` | Save a transparent PNG to `drawings/` |
+| `u` | Undo the latest action |
+| `[` / `]` | Decrease / increase eraser size |
+| `h` | Hide / show the hand skeleton |
+| `r` | Restart the application |
+| `q` | Quit |
+
+## Shape polishing
+
+Draw a triangle, rectangle, circle, or oval as one continuous stroke. Return near the starting point and hold for about one second. When the shape is recognized confidently, MahiKamay replaces the rough stroke with a cleaner geometric version while preserving its colour and brush thickness.
+
+Uncertain scribbles are left unchanged. Polished shapes remain undoable with `u`.
+
+## Saved files
+
+- Drawings are saved as transparent PNGs in `drawings/`.
+- Brush size and selected colour are stored locally in the ignored `settings.json` file.
+- Camera access and hand tracking remain local to your computer.
+
+## Troubleshooting
+
+- Make sure the webcam is connected and available to Python.
+- Use a well-lit background with your hand clearly visible.
+- If MediaPipe cannot be installed, use Python 3.11 or 3.12.
+- Press `r` to restart the camera and tracking loop.
+- Press `q` to close the application.
+
+## Project layout
+
+```text
+src/
+├── main.py          # camera loop, gestures, drawing, and UI
+└── hand_tracker.py  # MediaPipe hand-landmark tracking
+```
+
+See [PLAN.md](PLAN.md) for the technical direction and [TIMELINE.md](TIMELINE.md) for the development roadmap.
