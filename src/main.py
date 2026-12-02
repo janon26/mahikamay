@@ -114,10 +114,11 @@ def save_settings(brush_size, color_index):
 
 
 def draw_brush_segment(canvas, start, end, color, thickness):
+    """Draw a solid stroke with round caps, avoiding dark halos on transparency."""
     radius = max(thickness // 2, 1)
-    cv2.line(canvas, start, end, color, thickness, cv2.LINE_AA)
-    cv2.circle(canvas, start, radius, color, cv2.FILLED, cv2.LINE_AA)
-    cv2.circle(canvas, end, radius, color, cv2.FILLED, cv2.LINE_AA)
+    cv2.line(canvas, start, end, color, thickness, cv2.LINE_8)
+    cv2.circle(canvas, start, radius, color, cv2.FILLED, cv2.LINE_8)
+    cv2.circle(canvas, end, radius, color, cv2.FILLED, cv2.LINE_8)
 
 
 def redraw_canvas(canvas, actions):
