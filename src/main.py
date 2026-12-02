@@ -13,9 +13,13 @@ from config import (
     CAMERA_INDEX, CAMERA_SIZE, CLEAR_SECS, COLORS, ERASE_RADIUS,
     ERASER_STEP, MAX_BRUSH, MAX_ERASER, MIN_BRUSH, MIN_ERASER,
     SETTINGS_FILE, SHAPE_HOLD_SECS, SHAPE_MIN_POINTS, SHAPE_MIN_SIZE,
-    SMOOTHING_POINTS, TOGETHER, TOGGLE_SECS, WINDOW,
+    SMOOTHING_POINTS, TOGGLE_SECS, WINDOW,
 )
-from gestures import finger_fully_extended, finger_up, index_fully_extended, eraser_pose
+from gestures import (
+    eraser_pose, finger_fully_extended, finger_up, fingers_down,
+    fist_pose, index_fully_extended, open_palm_pose, pinky_only_pose,
+    pinch_ratio,
+)
 from hand_tracker import HAND_LINES, HandTracker
 
 since = {}  # when each gesture started being held
@@ -293,7 +297,7 @@ while True:
 
     # Left pinky only up: open the colour menu and pick by pinky tilt (the pinky being up also pauses brush size).
     # The pinky counts as up when extended in any direction, so it can point sideways to reach violet.
-    pinky_only = bool(left) and finger_fully_extended(left, 20, 17, 1.7) and not any(finger_up(left, t) for t in (8, 12, 16))
+    pinky_only = pinky_only_pose(left)
     if pinky_only:
         tilt = math.degrees(math.atan2(left[17][1] - left[20][1], left[20][0] - left[17][0]))  # 90 = parallel to the left edge, 0 = parallel to the bottom edge
         pinky_angle = tilt if pinky_angle is None else pinky_angle + 0.3 * (tilt - pinky_angle)
@@ -307,8 +311,7 @@ while True:
 
     # Left hand: pinch thumb and index together or apart to preview a brush or eraser size.
     # The size commits only after the pinch position stays steady for a moment.
-    fingers_down = left and all(not finger_up(left, t) for t in (12, 16, 20))
-    adjustment_pose = bool(left) and not pinky_only and fingers_down
+    adjustment_pose = fingers_down(left) and not pinky_only
     if adjustment_pose:
         if not adjustment_session:
             adjustment_session = True
@@ -317,8 +320,7 @@ while True:
             brush_candidate_confirmed = False
             pinch_size = None
             pinch_kind = None
-        span = max(math.dist(left[0], left[9]), 1)  # hand size, so distance to camera matters less
-        pinch = math.dist(left[4], left[8]) / span
+        pinch = pinch_ratio(left)
         active_kind = "eraser" if eraser_active else "brush"
         size_min, size_max = (MIN_ERASER, MAX_ERASER) if eraser_active else (MIN_BRUSH, MAX_BRUSH)
         target_size = float(np.interp(pinch, (0.15, 1.0), (size_min, size_max)))
@@ -345,8 +347,8 @@ while True:
 
     # Right hand: all the gestures.
     index, middle, ring_, pinky = (right and finger_up(right, t) for t in (8, 12, 16, 20))
-    fist = bool(right) and not (index or middle or ring_ or pinky)
-    both_palms = all(h and all(finger_up(h, t) for t in (8, 12, 16, 20)) for h in (left, right))
+    fist = fist_pose(right)
+    both_palms = all(open_palm_pose(h) for h in (left, right))
     toggle = hold("fist", fist, TOGGLE_SECS)
     if toggle == 1 and not latched:
         wand, latched = not wand, True
