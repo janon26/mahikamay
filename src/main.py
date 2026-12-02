@@ -1,3 +1,4 @@
+import argparse
 import math
 import json
 import os
@@ -219,6 +220,15 @@ HELP = [
 mouse = (-1, -1)
 
 
+def parse_args():
+    parser = argparse.ArgumentParser(description="Draw in the air with hand gestures.")
+    parser.add_argument(
+        "--camera", type=int, default=CAMERA_INDEX,
+        help=f"camera device number (default: {CAMERA_INDEX})",
+    )
+    return parser.parse_args()
+
+
 def on_mouse(event, x, y, flags, param):
     global mouse
     mouse = (x, y)
@@ -240,7 +250,8 @@ def draw_help(frame):
             cv2.putText(frame, line, (x0 + int(10 * k), y0 + int((28 + i * 22) * k)), cv2.FONT_HERSHEY_SIMPLEX, 0.5 * k, white, 1, cv2.LINE_AA)
 
 
-cap = cv2.VideoCapture(0)
+args = parse_args()
+cap = cv2.VideoCapture(args.camera)
 cap.set(cv2.CAP_PROP_FRAME_WIDTH, CAMERA_SIZE[0])
 cap.set(cv2.CAP_PROP_FRAME_HEIGHT, CAMERA_SIZE[1])
 width, height = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
