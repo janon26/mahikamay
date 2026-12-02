@@ -15,30 +15,10 @@ from config import (
     SETTINGS_FILE, SHAPE_HOLD_SECS, SHAPE_MIN_POINTS, SHAPE_MIN_SIZE,
     SMOOTHING_POINTS, TOGETHER, TOGGLE_SECS, WINDOW,
 )
+from gestures import finger_fully_extended, finger_up, index_fully_extended, eraser_pose
 from hand_tracker import HAND_LINES, HandTracker
 
 since = {}  # when each gesture started being held
-
-
-def up(hand, tip):
-    return hand[tip][1] < hand[tip - 2][1]  # fingertip above its middle joint
-
-
-def finger_fully_extended(hand, tip, mcp, extension_ratio=2.2):
-    """Require a finger tip to be well beyond its proximal joint."""
-    return up(hand, tip) and math.dist(hand[mcp], hand[tip]) > extension_ratio * max(math.dist(hand[mcp], hand[tip - 2]), 1)
-
-
-def index_fully_extended(hand):
-    """Require both index joints to be straight before arming drawing."""
-    return finger_fully_extended(hand, 8, 5)
-
-
-def eraser_pose(hand):
-    """Whether the hand is making the close index-and-middle eraser gesture."""
-    if not hand or not up(hand, 8) or not up(hand, 12) or up(hand, 16) or up(hand, 20):
-        return False
-    return math.dist(hand[8], hand[12]) < TOGETHER * math.dist(hand[0], hand[9])
 
 
 def hold(name, active, secs):
@@ -313,7 +293,7 @@ while True:
 
     # Left pinky only up: open the colour menu and pick by pinky tilt (the pinky being up also pauses brush size).
     # The pinky counts as up when extended in any direction, so it can point sideways to reach violet.
-    pinky_only = bool(left) and finger_fully_extended(left, 20, 17, 1.7) and not any(up(left, t) for t in (8, 12, 16))
+    pinky_only = bool(left) and finger_fully_extended(left, 20, 17, 1.7) and not any(finger_up(left, t) for t in (8, 12, 16))
     if pinky_only:
         tilt = math.degrees(math.atan2(left[17][1] - left[20][1], left[20][0] - left[17][0]))  # 90 = parallel to the left edge, 0 = parallel to the bottom edge
         pinky_angle = tilt if pinky_angle is None else pinky_angle + 0.3 * (tilt - pinky_angle)
@@ -327,7 +307,7 @@ while True:
 
     # Left hand: pinch thumb and index together or apart to preview a brush or eraser size.
     # The size commits only after the pinch position stays steady for a moment.
-    fingers_down = left and all(not up(left, t) for t in (12, 16, 20))
+    fingers_down = left and all(not finger_up(left, t) for t in (12, 16, 20))
     adjustment_pose = bool(left) and not pinky_only and fingers_down
     if adjustment_pose:
         if not adjustment_session:
@@ -364,9 +344,9 @@ while True:
         pinch_kind = None
 
     # Right hand: all the gestures.
-    index, middle, ring_, pinky = (right and up(right, t) for t in (8, 12, 16, 20))
+    index, middle, ring_, pinky = (right and finger_up(right, t) for t in (8, 12, 16, 20))
     fist = bool(right) and not (index or middle or ring_ or pinky)
-    both_palms = all(h and all(up(h, t) for t in (8, 12, 16, 20)) for h in (left, right))
+    both_palms = all(h and all(finger_up(h, t) for t in (8, 12, 16, 20)) for h in (left, right))
     toggle = hold("fist", fist, TOGGLE_SECS)
     if toggle == 1 and not latched:
         wand, latched = not wand, True
