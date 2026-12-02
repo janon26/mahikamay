@@ -48,6 +48,16 @@ python src/main.py
 
 You need a working webcam and permission for Python to access it.
 
+If your computer has more than one camera, choose one by device number:
+
+```bash
+python src/main.py --camera 1
+```
+
+The tunable timings, gesture thresholds, brush sizes, and camera defaults are
+kept in [`src/config.py`](src/config.py). Local brush and colour preferences
+are saved separately in the ignored `settings.json` file.
+
 ## Hand controls
 
 The wand starts off. Hold a right-hand fist for about 0.7 seconds to turn it on or off.
@@ -91,6 +101,9 @@ Uncertain scribbles are left unchanged. Polished shapes remain undoable with `u`
 ## Troubleshooting
 
 - Make sure the webcam is connected and available to Python.
+- If the default camera cannot be opened, try `python src/main.py --camera 1`
+  (or another device number). The application prints a helpful error instead
+  of starting without a camera.
 - Use a well-lit background with your hand clearly visible.
 - If MediaPipe cannot be installed, use Python 3.11 or 3.12.
 - Press `r` to restart the camera and tracking loop.
