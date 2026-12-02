@@ -252,6 +252,13 @@ def draw_help(frame):
 
 args = parse_args()
 cap = cv2.VideoCapture(args.camera)
+if not cap.isOpened():
+    print(
+        f"Could not open camera {args.camera}. "
+        "Check that it is connected and not being used by another app, "
+        "or try a different camera number with --camera N."
+    )
+    sys.exit(1)
 cap.set(cv2.CAP_PROP_FRAME_WIDTH, CAMERA_SIZE[0])
 cap.set(cv2.CAP_PROP_FRAME_HEIGHT, CAMERA_SIZE[1])
 width, height = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
