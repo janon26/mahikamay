@@ -113,13 +113,20 @@ def save_settings(brush_size, color_index):
         pass
 
 
+def draw_brush_segment(canvas, start, end, color, thickness):
+    radius = max(thickness // 2, 1)
+    cv2.line(canvas, start, end, color, thickness, cv2.LINE_AA)
+    cv2.circle(canvas, start, radius, color, cv2.FILLED, cv2.LINE_AA)
+    cv2.circle(canvas, end, radius, color, cv2.FILLED, cv2.LINE_AA)
+
+
 def redraw_canvas(canvas, actions):
     """Rebuild the canvas from ordered drawing and erasing actions."""
     canvas[:] = 0
     for action in actions:
         if action[0] == "stroke":
             for start, end, color, thickness in action[1]:
-                cv2.line(canvas, start, end, color, thickness)
+                draw_brush_segment(canvas, start, end, color, thickness)
         else:
             cv2.circle(canvas, action[1], action[2], 0, cv2.FILLED)
 
@@ -420,7 +427,7 @@ while True:
             current_points.append(smooth_pt)
         if prev:
             thickness = int(brush)
-            cv2.line(canvas, prev, smooth_pt, ink, thickness)
+            draw_brush_segment(canvas, prev, smooth_pt, ink, thickness)
             current_stroke.append((prev, smooth_pt, ink, thickness))
         prev = smooth_pt
         cursor = smooth_pt
