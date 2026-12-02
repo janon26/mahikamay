@@ -16,8 +16,8 @@ from config import (
     SMOOTHING_POINTS, TOGGLE_SECS, WINDOW,
 )
 from gestures import (
-    eraser_pose, finger_fully_extended, finger_up, fingers_down,
-    fist_pose, index_fully_extended, open_palm_pose, pinky_only_pose,
+    eraser_pose, finger_up, fingers_down, fist_pose, index_fully_extended,
+    index_only_pose, open_palm_pose, pinky_only_pose,
     pinch_ratio,
 )
 from hand_tracker import HAND_LINES, HandTracker
@@ -346,7 +346,6 @@ while True:
         pinch_kind = None
 
     # Right hand: all the gestures.
-    index, middle, ring_, pinky = (right and finger_up(right, t) for t in (8, 12, 16, 20))
     fist = fist_pose(right)
     both_palms = all(open_palm_pose(h) for h in (left, right))
     toggle = hold("fist", fist, TOGGLE_SECS)
@@ -355,7 +354,7 @@ while True:
         draw_armed = False
     elif toggle == 0:
         latched = False
-    if wand and right and index and not (middle or ring_ or pinky) and index_fully_extended(right):
+    if wand and index_only_pose(right) and index_fully_extended(right):
         draw_armed = True
     mode = "eraser" if wand and eraser_pose(right) else "draw" if wand else "off"
     if mode != last_mode:
@@ -386,7 +385,7 @@ while True:
         eraser_radius = px(eraser_size)
         cv2.circle(canvas, eraser, eraser_radius, 0, cv2.FILLED)
         strokes.append(("erase", eraser, eraser_radius))
-    pt = right[8] if wand and draw_armed and index and not (middle or ring_ or pinky) else None
+    pt = right[8] if wand and draw_armed and index_only_pose(right) else None
     if pt:
         pt = mirror_point(pt)
     cursor = None

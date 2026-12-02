@@ -28,6 +28,13 @@ def index_fully_extended(hand):
     return finger_fully_extended(hand, 8, 5)
 
 
+def index_only_pose(hand):
+    """Return whether only the index finger is up."""
+    return bool(hand) and finger_up(hand, 8) and not any(
+        finger_up(hand, tip) for tip in (12, 16, 20)
+    )
+
+
 def eraser_pose(hand):
     """Return whether index and middle fingers are up and close together."""
     if not hand or not finger_up(hand, 8) or not finger_up(hand, 12):
