@@ -71,6 +71,21 @@ def px(n):
     return max(round(n * scale), 1)
 
 
+def mirror_point(point):
+    return (width - 1 - point[0], point[1]) if mirror_mode else point
+
+
+def mirror_actions(actions):
+    mirrored = []
+    for action in actions:
+        if action[0] == "stroke":
+            segments = [(mirror_point(start), mirror_point(end), color, thickness) for start, end, color, thickness in action[1]]
+            mirrored.append(("stroke", segments))
+        else:
+            mirrored.append(("erase", mirror_point(action[1]), action[2]))
+    return mirrored
+
+
 def load_settings():
     """Load saved brush preferences, falling back to the defaults if needed."""
     defaults = {"brush_size": 8.0, "color_index": 5}
@@ -198,6 +213,7 @@ HELP = [
     "ERASE: right index + middle up, together",
     "ERASER SIZE: [ smaller, ] larger",
     "SKELETON: h = show/hide hand tracking",
+    "MIRROR: m = flip the canvas",
     "CLEAR: both palms open, hold 1s",
     "UNDO: u = remove the last stroke",
     "SAVE: s = transparent PNG",
@@ -254,6 +270,7 @@ save_message = ""
 save_message_until = 0.0
 restart_requested = False
 show_skeleton = True
+mirror_mode = False
 wand = False
 last_mode = "off"
 latched = False  # stops one fist hold from toggling repeatedly
@@ -373,11 +390,13 @@ while True:
         shape_anchor = None
     eraser = None
     if wand and eraser_active:  # point between the two fingertips
-        eraser = ((right[8][0] + right[12][0]) // 2, (right[8][1] + right[12][1]) // 2)
+        eraser = mirror_point(((right[8][0] + right[12][0]) // 2, (right[8][1] + right[12][1]) // 2))
         eraser_radius = px(eraser_size)
         cv2.circle(canvas, eraser, eraser_radius, 0, cv2.FILLED)
         strokes.append(("erase", eraser, eraser_radius))
     pt = right[8] if wand and draw_armed and index and not (middle or ring_ or pinky) else None
+    if pt:
+        pt = mirror_point(pt)
     cursor = None
     shape_waiting = False
     if shape_locked and pt:
@@ -482,6 +501,21 @@ while True:
         break
     if key in (ord("h"), ord("H")):
         show_skeleton = not show_skeleton
+    if key in (ord("m"), ord("M")):
+        if current_stroke:
+            strokes.append(("stroke", current_stroke))
+            current_stroke = None
+        mirror_mode = not mirror_mode
+        strokes[:] = mirror_actions(strokes)
+        canvas[:] = cv2.flip(canvas, 1)
+        current_points = []
+        shape_hold_since = None
+        shape_locked = False
+        shape_anchor = None
+        prev = None
+        tip_history.clear()
+        save_message = "Mirror on" if mirror_mode else "Mirror off"
+        save_message_until = time.time() + 1.0
     if key == ord(" "):
         canvas[:] = 0
         strokes.clear()
