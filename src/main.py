@@ -16,7 +16,7 @@ from config import (
     SMOOTHING_POINTS, TOGGLE_SECS, WINDOW,
 )
 from gestures import (
-    eraser_pose, finger_up, fingers_down, fist_pose, index_fully_extended,
+    eraser_pose, fingers_down, fist_pose, index_fully_extended,
     index_only_pose, open_palm_pose, pinky_only_pose,
     pinch_ratio,
 )

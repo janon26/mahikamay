@@ -58,6 +58,9 @@ The tunable timings, gesture thresholds, brush sizes, and camera defaults are
 kept in [`src/config.py`](src/config.py). Local brush and colour preferences
 are saved separately in the ignored `settings.json` file.
 
+The camera-independent hand-pose checks are kept in [`src/gestures.py`](src/gestures.py),
+so they can be tested with landmark data without opening a webcam.
+
 ## Hand controls
 
 The wand starts off. Hold a right-hand fist for about 0.7 seconds to turn it on or off.
