@@ -1,0 +1,31 @@
+"""User-tunable values for MahiKamay."""
+
+from pathlib import Path
+
+
+WINDOW = "🪄 MahiKamay"
+CAMERA_SIZE = (1280, 720)
+CAMERA_INDEX = 0
+
+# BGR: red, orange, yellow, green, blue, violet.
+COLORS = [
+    (0, 0, 255), (0, 128, 255), (0, 255, 255),
+    (0, 200, 0), (255, 0, 0), (211, 0, 148),
+]
+
+# Sizes are logical pixels for a 640-wide frame; the app scales them to the camera.
+ERASE_RADIUS = 25
+MIN_ERASER, MAX_ERASER = 8, 80
+ERASER_STEP = 2
+MIN_BRUSH, MAX_BRUSH = 2, 40
+TOGETHER = 0.3
+TOGGLE_SECS, CLEAR_SECS = 0.7, 1.0
+SMOOTHING_POINTS = 5
+BRUSH_CONFIRM_SECS = 0.5
+BRUSH_SMOOTHING = 0.2
+BRUSH_STABLE_TOLERANCE = 2.0
+SHAPE_HOLD_SECS = 1.0
+SHAPE_MIN_POINTS = 12
+SHAPE_MIN_SIZE = 30
+
+SETTINGS_FILE = Path(__file__).resolve().parent.parent / "settings.json"

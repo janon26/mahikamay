@@ -4,33 +4,17 @@ import os
 import sys
 import time
 from collections import deque
-from pathlib import Path
-
 import cv2
 import numpy as np
 
+from config import (
+    BRUSH_CONFIRM_SECS, BRUSH_SMOOTHING, BRUSH_STABLE_TOLERANCE,
+    CAMERA_INDEX, CAMERA_SIZE, CLEAR_SECS, COLORS, ERASE_RADIUS,
+    ERASER_STEP, MAX_BRUSH, MAX_ERASER, MIN_BRUSH, MIN_ERASER,
+    SETTINGS_FILE, SHAPE_HOLD_SECS, SHAPE_MIN_POINTS, SHAPE_MIN_SIZE,
+    SMOOTHING_POINTS, TOGETHER, TOGGLE_SECS, WINDOW,
+)
 from hand_tracker import HAND_LINES, HandTracker
-
-WINDOW = "🪄 MahiKamay"
-CAMERA_SIZE = (1280, 720)  # the most this camera delivers
-COLORS = [  # BGR: red, orange, yellow, green, blue, violet
-    (0, 0, 255), (0, 128, 255), (0, 255, 255), (0, 200, 0), (255, 0, 0), (211, 0, 148),
-]
-# Sizes below are in pixels for a 640-wide frame; px() scales them to the real frame width.
-ERASE_RADIUS = 25
-MIN_ERASER, MAX_ERASER = 8, 80
-ERASER_STEP = 2
-TOGETHER = 0.3  # erase only if index and middle fingertips are closer than this fraction of palm length
-MIN_BRUSH, MAX_BRUSH = 2, 40
-TOGGLE_SECS, CLEAR_SECS = 0.7, 1.0
-SMOOTHING_POINTS = 5
-BRUSH_CONFIRM_SECS = 0.5
-BRUSH_SMOOTHING = 0.2
-BRUSH_STABLE_TOLERANCE = 2.0
-SHAPE_HOLD_SECS = 1.0
-SHAPE_MIN_POINTS = 12
-SHAPE_MIN_SIZE = 30
-SETTINGS_FILE = Path(__file__).resolve().parent.parent / "settings.json"
 
 since = {}  # when each gesture started being held
 
