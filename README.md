@@ -13,6 +13,9 @@ MahiKamay turns a webcam feed into a magical drawing canvas. MediaPipe tracks yo
 - Erase with the right index and middle fingers together.
 - Adjust eraser size with the left-hand pinch or `[` and `]`.
 - Undo the last drawing or erasing action.
+- Redo an undone action with `y`.
+- Toggle the wand immediately with an index-and-thumb L pose.
+- Show a live FPS counter with `f`.
 - Polish closed triangles, rectangles, circles, and ovals into cleaner shapes.
 - Save drawings as transparent PNG files.
 - Hide or show the hand-tracking skeleton.
@@ -68,6 +71,7 @@ The wand starts off. Hold a right-hand fist for about 0.7 seconds to turn it on 
 | Hand pose | Action |
 | --- | --- |
 | Right fist, held | Toggle the wand |
+| Right index + thumb in an L | Turn the wand off; fold the thumb to turn it on |
 | Right index finger only | Draw |
 | Right index + middle fingers together | Erase |
 | Both palms open, held for about 1 second | Clear the canvas |
@@ -84,6 +88,8 @@ For brush and eraser sizing, hold the desired pinch position steady until the co
 | `Space` | Clear the canvas |
 | `s` | Save a transparent PNG to `drawings/` |
 | `u` | Undo the latest action |
+| `y` | Redo the latest undone action |
+| `f` | Show / hide the FPS counter |
 | `[` / `]` | Decrease / increase eraser size |
 | `h` | Hide / show the hand skeleton |
 | `r` | Restart the application |
