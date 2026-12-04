@@ -276,6 +276,7 @@ mirror_mode = False
 wand = False
 last_mode = "off"
 latched = False  # stops one fist hold from toggling repeatedly
+l_toggle_latched = False
 draw_armed = False
 brush_size = settings["brush_size"]  # stored in 640-wide logical pixels
 brush = brush_size * scale
@@ -366,6 +367,11 @@ while True:
         draw_armed = False
     elif toggle == 0:
         latched = False
+    l_toggle = l_pose(right)
+    if wand and l_toggle and not l_toggle_latched:
+        wand, l_toggle_latched, draw_armed = False, True, False
+    elif l_toggle_latched and index_only_pose(right) and not l_toggle:
+        wand, l_toggle_latched, draw_armed = True, False, False
     if wand and index_only_pose(right) and index_fully_extended(right):
         draw_armed = True
     mode = "eraser" if wand and eraser_pose(right) else "draw" if wand else "off"
