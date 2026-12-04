@@ -17,7 +17,7 @@ from config import (
 )
 from gestures import (
     eraser_pose, fingers_down, fist_pose, index_fully_extended,
-    index_only_pose, open_palm_pose, pinky_only_pose,
+    index_only_pose, l_pose, open_palm_pose, pinky_only_pose,
     pinch_ratio,
 )
 from hand_tracker import HAND_LINES, HandTracker
