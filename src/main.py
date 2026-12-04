@@ -563,6 +563,13 @@ while True:
             redraw_canvas(canvas, strokes)
         prev = None
         tip_history.clear()
+    if key == ord("y") and redo_actions:
+        strokes.append(redo_actions.pop())
+        redraw_canvas(canvas, strokes)
+        save_message = "Redone"
+        save_message_until = time.time() + 1.0
+        prev = None
+        tip_history.clear()
 
 save_settings(brush_size, selected_color)
 cap.release()
