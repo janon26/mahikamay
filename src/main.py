@@ -13,7 +13,7 @@ from config import (
     CAMERA_INDEX, CAMERA_SIZE, CLEAR_SECS, COLORS, ERASE_RADIUS,
     ERASER_STEP, MAX_BRUSH, MAX_ERASER, MIN_BRUSH, MIN_ERASER,
     SETTINGS_FILE, SHAPE_HOLD_SECS, SHAPE_MIN_POINTS, SHAPE_MIN_SIZE,
-    SMOOTHING_POINTS, TOGGLE_SECS, WINDOW,
+    SMOOTHING_POINTS, TOGGLE_SECS, FPS_WINDOW_SECS, MIN_FPS, WINDOW,
 )
 from gestures import (
     eraser_pose, fingers_down, fist_pose, index_fully_extended,
@@ -264,6 +264,8 @@ save_message = ""
 save_message_until = 0.0
 restart_requested = False
 show_skeleton = True
+show_fps = False
+frame_times = deque()
 mirror_mode = False
 wand = False
 last_mode = "off"
@@ -285,6 +287,10 @@ tip_history = deque(maxlen=SMOOTHING_POINTS)
 start = time.time()
 
 while True:
+    now = time.time()
+    frame_times.append(now)
+    while frame_times and now - frame_times[0] > FPS_WINDOW_SECS:
+        frame_times.popleft()
     ok, frame = cap.read()
     if not ok:
         break
@@ -478,6 +484,10 @@ while True:
         cv2.circle(frame, eraser, px(eraser_size), (255, 255, 255), px(2), cv2.LINE_AA)
     if pinky_angle is not None:
         draw_menu(frame, selected)
+    if show_fps and len(frame_times) > 1:
+        fps = (len(frame_times) - 1) / max(now - frame_times[0], 1e-6)
+        fps_color = (0, 255, 0) if fps >= MIN_FPS else (0, 0, 255)
+        cv2.putText(frame, f"FPS {fps:.0f}", (px(10), px(84)), cv2.FONT_HERSHEY_SIMPLEX, 0.6 * scale, fps_color, px(2), cv2.LINE_AA)
     label, label_color = ("WAND ON", (0, 255, 0)) if wand else ("WAND OFF", (0, 0, 255))
     cv2.putText(frame, label, (px(10), px(26)), cv2.FONT_HERSHEY_SIMPLEX, 0.65 * scale, label_color, px(1), cv2.LINE_AA)
     if time.time() < save_message_until:
@@ -492,6 +502,8 @@ while True:
         break
     if key in (ord("h"), ord("H")):
         show_skeleton = not show_skeleton
+    if key in (ord("f"), ord("F")):
+        show_fps = not show_fps
     if key in (ord("m"), ord("M")):
         if current_stroke:
             strokes.append(("stroke", current_stroke))
