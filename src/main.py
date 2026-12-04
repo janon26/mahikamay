@@ -101,6 +101,11 @@ def redraw_canvas(canvas, actions):
             cv2.circle(canvas, action[1], action[2], 0, cv2.FILLED)
 
 
+def add_action(action):
+    strokes.append(action)
+    redo_actions.clear()
+
+
 def stroke_segments(points, color, thickness):
     """Convert a closed point path into the segment format used by undo."""
     return [
@@ -255,6 +260,7 @@ tracker = HandTracker()
 canvas = None
 prev = None
 strokes = []
+redo_actions = []
 current_stroke = None
 current_points = []
 shape_hold_since = None
@@ -365,7 +371,7 @@ while True:
     mode = "eraser" if wand and eraser_pose(right) else "draw" if wand else "off"
     if mode != last_mode:
         if current_stroke:
-            strokes.append(("stroke", current_stroke))
+            add_action(("stroke", current_stroke))
         current_stroke = None
         current_points = []
         shape_hold_since = None
@@ -380,6 +386,7 @@ while True:
     if clear == 1:
         canvas[:] = 0
         strokes.clear()
+        redo_actions.clear()
         current_stroke = None
         current_points = []
         shape_hold_since = None
@@ -390,7 +397,7 @@ while True:
         eraser = mirror_point(((right[8][0] + right[12][0]) // 2, (right[8][1] + right[12][1]) // 2))
         eraser_radius = px(eraser_size)
         cv2.circle(canvas, eraser, eraser_radius, 0, cv2.FILLED)
-        strokes.append(("erase", eraser, eraser_radius))
+        add_action(("erase", eraser, eraser_radius))
     pt = right[8] if wand and draw_armed and index_only_pose(right) else None
     if pt:
         pt = mirror_point(pt)
@@ -432,7 +439,7 @@ while True:
                         color = current_stroke[0][2] if current_stroke else ink
                         thickness = current_stroke[0][3] if current_stroke else int(brush)
                         current_stroke = stroke_segments(clean_points, color, thickness)
-                        strokes.append(("stroke", current_stroke))
+                        add_action(("stroke", current_stroke))
                         current_stroke = None
                         redraw_canvas(canvas, strokes)
                         save_message = "Shape polished!"
@@ -446,7 +453,7 @@ while True:
                 shape_hold_since = None
     else:
         if current_stroke:
-            strokes.append(("stroke", current_stroke))
+            add_action(("stroke", current_stroke))
             current_stroke = None
         current_points = []
         shape_hold_since = None
@@ -506,7 +513,7 @@ while True:
         show_fps = not show_fps
     if key in (ord("m"), ord("M")):
         if current_stroke:
-            strokes.append(("stroke", current_stroke))
+            add_action(("stroke", current_stroke))
             current_stroke = None
         mirror_mode = not mirror_mode
         strokes[:] = mirror_actions(strokes)
@@ -522,6 +529,7 @@ while True:
     if key == ord(" "):
         canvas[:] = 0
         strokes.clear()
+        redo_actions.clear()
         current_stroke = None
         current_points = []
         shape_hold_since = None
@@ -548,10 +556,10 @@ while True:
         save_message_until = time.time() + 1.0
     if key == ord("u"):
         if current_stroke:
-            strokes.append(("stroke", current_stroke))
+            add_action(("stroke", current_stroke))
             current_stroke = None
         if strokes:
-            strokes.pop()
+            redo_actions.append(strokes.pop())
             redraw_canvas(canvas, strokes)
         prev = None
         tip_history.clear()
