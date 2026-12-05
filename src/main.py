@@ -57,25 +57,28 @@ def mirror_actions(actions):
 
 def load_settings():
     """Load saved brush preferences, falling back to the defaults if needed."""
-    defaults = {"brush_size": 8.0, "color_index": 5}
+    defaults = {"brush_size": 8.0, "color_index": 5, "tutorial_seen": False}
     try:
         with SETTINGS_FILE.open(encoding="utf-8") as file:
             saved = json.load(file)
         brush_size = float(saved.get("brush_size", defaults["brush_size"]))
         color_index = int(saved.get("color_index", defaults["color_index"]))
+        tutorial_seen = bool(saved.get("tutorial_seen", defaults["tutorial_seen"]))
         return {
             "brush_size": min(max(brush_size, MIN_BRUSH), MAX_BRUSH),
             "color_index": min(max(color_index, 0), len(COLORS) - 1),
+            "tutorial_seen": tutorial_seen,
         }
     except (OSError, ValueError, TypeError, json.JSONDecodeError):
         return defaults
 
 
-def save_settings(brush_size, color_index):
+def save_settings(brush_size, color_index, tutorial_seen=True):
     """Save preferences without putting machine-specific state into Git."""
     try:
         with SETTINGS_FILE.open("w", encoding="utf-8") as file:
-            json.dump({"brush_size": round(brush_size, 2), "color_index": color_index}, file, indent=2)
+            json.dump({"brush_size": round(brush_size, 2), "color_index": color_index,
+                       "tutorial_seen": tutorial_seen}, file, indent=2)
             file.write("\n")
     except OSError:
         # A read-only directory should not stop the drawing app from running.
@@ -253,6 +256,7 @@ cap.set(cv2.CAP_PROP_FRAME_HEIGHT, CAMERA_SIZE[1])
 width, height = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
 scale = width / 640
 settings = load_settings()
+tutorial_seen = settings["tutorial_seen"]
 cv2.namedWindow(WINDOW, cv2.WINDOW_NORMAL)  # resizable: drag the corners to change the size
 cv2.resizeWindow(WINDOW, width, height)
 cv2.setMouseCallback(WINDOW, on_mouse)
