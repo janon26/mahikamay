@@ -269,6 +269,18 @@ def draw_tutorial(frame, until):
                     cv2.FONT_HERSHEY_SIMPLEX, size * k, (255, 255, 255), px(1), cv2.LINE_AA)
 
 
+def draw_toggle_flash(frame, until, color):
+    """Briefly tint the frame edge so a wand toggle is unmistakable."""
+    remaining = until - time.time()
+    if remaining <= 0:
+        return
+    alpha = min(remaining / TOGGLE_FLASH_SECS, 1.0)
+    overlay = frame.copy()
+    cv2.rectangle(overlay, (0, 0), (frame.shape[1] - 1, frame.shape[0] - 1),
+                  color, max(px(8 * alpha), 1), cv2.LINE_AA)
+    cv2.addWeighted(overlay, 0.7 * alpha, frame, 1 - 0.7 * alpha, 0, frame)
+
+
 args = parse_args()
 cap = cv2.VideoCapture(args.camera)
 if not cap.isOpened():
@@ -545,6 +557,7 @@ while True:
     cv2.putText(frame, label, (px(10), px(26)), cv2.FONT_HERSHEY_SIMPLEX, 0.65 * scale, label_color, px(1), cv2.LINE_AA)
     if time.time() < save_message_until:
         cv2.putText(frame, save_message, (px(10), px(58)), cv2.FONT_HERSHEY_SIMPLEX, 0.6 * scale, (0, 255, 0), px(2), cv2.LINE_AA)
+    draw_toggle_flash(frame, toggle_flash_until, toggle_flash_color)
     draw_tutorial(frame, tutorial_until)
     draw_help(frame)
     cv2.imshow(WINDOW, frame)
