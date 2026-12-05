@@ -14,6 +14,7 @@ from config import (
     ERASER_STEP, MAX_BRUSH, MAX_ERASER, MIN_BRUSH, MIN_ERASER,
     SETTINGS_FILE, SHAPE_HOLD_SECS, SHAPE_MIN_POINTS, SHAPE_MIN_SIZE,
     SMOOTHING_POINTS, TOGGLE_SECS, FPS_WINDOW_SECS, MIN_FPS, WINDOW,
+    TUTORIAL_SECS, TOGGLE_FLASH_SECS,
 )
 from gestures import (
     eraser_pose, fingers_down, fist_pose, index_fully_extended,
@@ -209,6 +210,13 @@ HELP = [
     "   tilt it left/right to pick",
     "q = quit    spacebar = clear",
 ]
+TUTORIAL = [
+    "Welcome to MahiKamay",
+    "Hold a right fist to switch the wand on.",
+    "Point with your right index finger to draw.",
+    "Pinch with your left hand to change brush size.",
+    "Press ? or hover the bottom-left icon for help.",
+]
 mouse = (-1, -1)
 
 
@@ -242,6 +250,25 @@ def draw_help(frame):
             cv2.putText(frame, line, (x0 + int(10 * k), y0 + int((28 + i * 22) * k)), cv2.FONT_HERSHEY_SIMPLEX, 0.5 * k, white, 1, cv2.LINE_AA)
 
 
+def draw_tutorial(frame, until):
+    """Show a translucent first-run guide that fades away on its own."""
+    remaining = until - time.time()
+    if remaining <= 0:
+        return
+    fade = min(remaining / TUTORIAL_SECS, 1.0)
+    k = frame.shape[1] / 640
+    overlay = frame.copy()
+    width_ = int(500 * k)
+    height_ = int((len(TUTORIAL) * 30 + 34) * k)
+    x, y = (frame.shape[1] - width_) // 2, int(45 * k)
+    cv2.rectangle(overlay, (x, y), (x + width_, y + height_), (20, 20, 20), cv2.FILLED)
+    cv2.addWeighted(overlay, 0.8 * fade, frame, 1 - 0.8 * fade, 0, frame)
+    for i, line in enumerate(TUTORIAL):
+        size = 0.7 if i == 0 else 0.52
+        cv2.putText(frame, line, (x + int(18 * k), y + int((30 + i * 30) * k)),
+                    cv2.FONT_HERSHEY_SIMPLEX, size * k, (255, 255, 255), px(1), cv2.LINE_AA)
+
+
 args = parse_args()
 cap = cv2.VideoCapture(args.camera)
 if not cap.isOpened():
@@ -257,6 +284,7 @@ width, height = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP
 scale = width / 640
 settings = load_settings()
 tutorial_seen = settings["tutorial_seen"]
+tutorial_until = time.time() + TUTORIAL_SECS if not tutorial_seen else 0
 cv2.namedWindow(WINDOW, cv2.WINDOW_NORMAL)  # resizable: drag the corners to change the size
 cv2.resizeWindow(WINDOW, width, height)
 cv2.setMouseCallback(WINDOW, on_mouse)
@@ -509,6 +537,7 @@ while True:
     cv2.putText(frame, label, (px(10), px(26)), cv2.FONT_HERSHEY_SIMPLEX, 0.65 * scale, label_color, px(1), cv2.LINE_AA)
     if time.time() < save_message_until:
         cv2.putText(frame, save_message, (px(10), px(58)), cv2.FONT_HERSHEY_SIMPLEX, 0.6 * scale, (0, 255, 0), px(2), cv2.LINE_AA)
+    draw_tutorial(frame, tutorial_until)
     draw_help(frame)
     cv2.imshow(WINDOW, frame)
     key = cv2.waitKey(1) & 0xFF
@@ -581,7 +610,7 @@ while True:
         prev = None
         tip_history.clear()
 
-save_settings(brush_size, selected_color)
+save_settings(brush_size, selected_color, True)
 cap.release()
 cv2.destroyAllWindows()
 if restart_requested:
