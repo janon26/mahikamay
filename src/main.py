@@ -399,13 +399,19 @@ while True:
     if toggle == 1 and not latched:
         wand, latched = not wand, True
         draw_armed = False
+        toggle_flash_until = time.time() + TOGGLE_FLASH_SECS
+        toggle_flash_color = (0, 255, 0) if wand else (0, 0, 255)
     elif toggle == 0:
         latched = False
     l_toggle = l_pose(right)
     if wand and l_toggle and not l_toggle_latched:
         wand, l_toggle_latched, draw_armed = False, True, False
+        toggle_flash_until = time.time() + TOGGLE_FLASH_SECS
+        toggle_flash_color = (0, 0, 255)
     elif l_toggle_latched and index_only_pose(right) and not l_toggle:
         wand, l_toggle_latched, draw_armed = True, False, False
+        toggle_flash_until = time.time() + TOGGLE_FLASH_SECS
+        toggle_flash_color = (0, 255, 0)
     if wand and index_only_pose(right) and index_fully_extended(right):
         draw_armed = True
     mode = "eraser" if wand and eraser_pose(right) else "draw" if wand else "off"
