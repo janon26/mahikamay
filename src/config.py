@@ -28,5 +28,7 @@ BRUSH_STABLE_TOLERANCE = 2.0
 SHAPE_HOLD_SECS = 1.0
 SHAPE_MIN_POINTS = 12
 SHAPE_MIN_SIZE = 30
+TUTORIAL_SECS = 10.0
+TOGGLE_FLASH_SECS = 0.35
 
 SETTINGS_FILE = Path(__file__).resolve().parent.parent / "settings.json"
