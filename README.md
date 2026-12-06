@@ -19,8 +19,26 @@ MahiKamay turns a webcam feed into a magical drawing canvas. MediaPipe tracks yo
 - Polish closed triangles, rectangles, circles, and ovals into cleaner shapes.
 - Save drawings as transparent PNG files.
 - Hide or show the hand-tracking skeleton.
+- Mirror the canvas with `m` for symmetrical drawing.
 - Remember brush size and selected colour between runs.
+- Show a first-run tutorial and a brief flash when the wand changes state.
+- Choose a camera with `--camera N` and get a readable error if it is unavailable.
 - Restart the application with `R` / `r`.
+
+## Demo
+
+The app keeps the camera feed visible while drawing, so the cursor, skeleton,
+wand state, and ink are all visible together. A typical session looks like:
+
+1. Hold a right fist to turn the wand on.
+2. Point with the right index finger to draw.
+3. Hold the starting point for one second to polish a closed shape.
+4. Press `s` to save the transparent drawing.
+
+![MahiKamay drawing workflow](docs/demo.svg)
+
+The small workflow graphic above is a lightweight preview for the README; the
+live camera view is intentionally local and is not uploaded by the app.
 
 ## Quick start
 
@@ -122,7 +140,9 @@ Uncertain scribbles are left unchanged. Polished shapes remain undoable with `u`
 
 ```text
 src/
-├── main.py          # camera loop, gestures, drawing, and UI
+├── main.py          # camera loop, drawing, and UI
+├── gestures.py      # camera-independent hand-pose checks
+├── config.py        # tunable timings, sizes, and thresholds
 └── hand_tracker.py  # MediaPipe hand-landmark tracking
 ```
 

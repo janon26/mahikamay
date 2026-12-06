@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="title desc">
+  <title id="title">MahiKamay drawing workflow</title>
+  <desc id="desc">A dark camera frame with a hand skeleton, a coloured cursor, and a polished star.</desc>
+  <rect width="720" height="360" rx="18" fill="#17202b"/>
+  <rect x="18" y="18" width="684" height="324" rx="12" fill="#243646" stroke="#8fa7b8" stroke-width="2"/>
+  <text x="38" y="55" fill="#fff" font-family="sans-serif" font-size="22" font-weight="700">WAND ON</text>
+  <text x="585" y="55" fill="#a9f5b0" font-family="sans-serif" font-size="18">FPS 30</text>
+  <path d="M175 245 L205 135 L245 205 L305 135 L320 245 L245 285 Z" fill="none" stroke="#ffcc33" stroke-width="10" stroke-linejoin="round"/>
+  <g stroke="#70e0a0" stroke-width="4" fill="#e6f7ff">
+    <circle cx="470" cy="120" r="12"/><circle cx="440" cy="170" r="10"/><circle cx="500" cy="170" r="10"/>
+    <circle cx="420" cy="225" r="9"/><circle cx="470" cy="235" r="9"/><circle cx="520" cy="225" r="9"/>
+    <path d="M470 132 L440 170 L470 235 L500 170 Z M440 170 L420 225 M500 170 L520 225" fill="none"/>
+  </g>
+  <circle cx="245" cy="285" r="10" fill="#ffcc33" stroke="#fff" stroke-width="3"/>
+  <text x="38" y="322" fill="#d7e4ec" font-family="sans-serif" font-size="16">Point • draw • hold to polish • save PNG</text>
+</svg>
