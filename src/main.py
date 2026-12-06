@@ -78,8 +78,12 @@ def save_settings(brush_size, color_index, tutorial_seen=True):
     """Save preferences without putting machine-specific state into Git."""
     try:
         with SETTINGS_FILE.open("w", encoding="utf-8") as file:
-            json.dump({"brush_size": round(brush_size, 2), "color_index": color_index,
-                       "tutorial_seen": tutorial_seen}, file, indent=2)
+            json.dump(
+                {"brush_size": round(brush_size, 2), "color_index": color_index,
+                 "tutorial_seen": tutorial_seen},
+                file,
+                indent=2,
+            )
             file.write("\n")
     except OSError:
         # A read-only directory should not stop the drawing app from running.
