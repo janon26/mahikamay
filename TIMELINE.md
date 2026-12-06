@@ -27,11 +27,20 @@ Status notes: `[Done]` means implemented and reviewed, `[Deferred]` means moved 
 |---|---|---|
 | Tue 1 Dec | [Deferred] Keep left and right hands stable across frames (fallback by screen side) so labels don't flip | [Deferred] Calibrate the pinch range with `k` (record your min and max pinch) |
 | Wed 2 Dec | [Deferred] Glow brush mode with `g` (soft neon halo) | [Deferred] Rainbow brush mode with `w` (colour cycles as you draw) |
-| Thu 3 Dec | Background modes with `b`: camera, dark, whiteboard | Record the session to an MP4 with `r` |
+| Thu 3 Dec | [Deferred] Background modes with `b`: camera, dark, whiteboard | [Deferred] Record the session to an MP4 with `r` |
 | Fri 4 Dec | FPS counter with `f`, and check you stay at 25 fps or more | Redo with `y`. Add an immediate wand toggle gesture: on the drawing hand, extend only the index finger and thumb into an L shape to turn the wand off; fold the thumb back down to turn the wand on again. |
 | Sat 5 Dec | First-run tutorial overlay that fades after about 10 seconds | Brief visual flash when the wand toggles on or off |
 | Sun 6 Dec | README: screenshots or a GIF, plus a feature list | Code tidy pass: remove dead code, check line count, format |
 | Mon 7 Dec | Full run-through: test every gesture for 10 minutes, fix the top 3 annoyances | Tag **v0.2**, final push, write a "what's next" list |
+
+## Deferred backlog
+
+- Stable left/right hand labels across frames, with screen-side fallback.
+- Pinch-range calibration with `k`.
+- Glow brush mode with `g`.
+- Rainbow brush mode with `w`.
+- Background modes with `b`: camera, dark, and whiteboard.
+- Session recording to MP4 with `r`.
 
 ## Checkpoints
 - **Sun 29 Nov:** everything so far saves, undoes and survives a restart.
