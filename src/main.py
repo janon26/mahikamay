@@ -245,13 +245,19 @@ def draw_help(frame):
     white = (255, 255, 255)
     cv2.circle(frame, center, r, white, max(int(1.5 * k), 1), cv2.LINE_AA)
     (tw, th), _ = cv2.getTextSize("?", cv2.FONT_HERSHEY_SIMPLEX, 0.5 * k, 2)
-    cv2.putText(frame, "?", (center[0] - tw // 2, center[1] + th // 2), cv2.FONT_HERSHEY_SIMPLEX, 0.5 * k, white, max(int(1.5 * k), 1), cv2.LINE_AA)
+    cv2.putText(
+        frame, "?", (center[0] - tw // 2, center[1] + th // 2),
+        cv2.FONT_HERSHEY_SIMPLEX, 0.5 * k, white, max(int(1.5 * k), 1), cv2.LINE_AA,
+    )
     if math.dist(mouse, center) <= r:
         x0, y1 = int(8 * k), center[1] - r - int(8 * k)
         y0 = y1 - int((len(HELP) * 22 + 16) * k)
         frame[y0:y1, x0 : x0 + int(330 * k)] //= 3  # darken the area behind the text
         for i, line in enumerate(HELP):
-            cv2.putText(frame, line, (x0 + int(10 * k), y0 + int((28 + i * 22) * k)), cv2.FONT_HERSHEY_SIMPLEX, 0.5 * k, white, 1, cv2.LINE_AA)
+            cv2.putText(
+                frame, line, (x0 + int(10 * k), y0 + int((28 + i * 22) * k)),
+                cv2.FONT_HERSHEY_SIMPLEX, 0.5 * k, white, 1, cv2.LINE_AA,
+            )
 
 
 def draw_tutorial(frame, until):
