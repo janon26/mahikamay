@@ -25,7 +25,7 @@ Status notes: `[Done]` means implemented and reviewed, `[Deferred]` means moved 
 
 | Date | Morning | Evening |
 |---|---|---|
-| Tue 1 Dec | Keep left and right hands stable across frames (fallback by screen side) so labels don't flip | Calibrate the pinch range with `k` (record your min and max pinch) |
+| Tue 1 Dec | [Deferred] Keep left and right hands stable across frames (fallback by screen side) so labels don't flip | [Deferred] Calibrate the pinch range with `k` (record your min and max pinch) |
 | Wed 2 Dec | Glow brush mode with `g` (soft neon halo) | Rainbow brush mode with `w` (colour cycles as you draw) |
 | Thu 3 Dec | Background modes with `b`: camera, dark, whiteboard | Record the session to an MP4 with `r` |
 | Fri 4 Dec | FPS counter with `f`, and check you stay at 25 fps or more | Redo with `y`. Add an immediate wand toggle gesture: on the drawing hand, extend only the index finger and thumb into an L shape to turn the wand off; fold the thumb back down to turn the wand on again. |
