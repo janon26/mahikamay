@@ -108,6 +108,7 @@ For brush and eraser sizing, hold the desired pinch position steady until the co
 | `u` | Undo the latest action |
 | `y` | Redo the latest undone action |
 | `f` | Show / hide the FPS counter |
+| `m` | Mirror / unmirror the canvas |
 | `[` / `]` | Decrease / increase eraser size |
 | `h` | Hide / show the hand skeleton |
 | `r` | Restart the application |
