@@ -286,8 +286,10 @@ def draw_toggle_flash(frame, until, color):
         return
     alpha = min(remaining / TOGGLE_FLASH_SECS, 1.0)
     overlay = frame.copy()
-    cv2.rectangle(overlay, (0, 0), (frame.shape[1] - 1, frame.shape[0] - 1),
-                  color, max(px(8 * alpha), 1), cv2.LINE_AA)
+    cv2.rectangle(
+        overlay, (0, 0), (frame.shape[1] - 1, frame.shape[0] - 1),
+        color, max(px(8 * alpha), 1), cv2.LINE_AA,
+    )
     cv2.addWeighted(overlay, 0.7 * alpha, frame, 1 - 0.7 * alpha, 0, frame)
 
 
