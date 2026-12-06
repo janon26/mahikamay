@@ -28,10 +28,10 @@ Status notes: `[Done]` means implemented and reviewed, `[Deferred]` means moved 
 | Tue 1 Dec | [Deferred] Keep left and right hands stable across frames (fallback by screen side) so labels don't flip | [Deferred] Calibrate the pinch range with `k` (record your min and max pinch) |
 | Wed 2 Dec | [Deferred] Glow brush mode with `g` (soft neon halo) | [Deferred] Rainbow brush mode with `w` (colour cycles as you draw) |
 | Thu 3 Dec | [Deferred] Background modes with `b`: camera, dark, whiteboard | [Deferred] Record the session to an MP4 with `r` |
-| Fri 4 Dec | FPS counter with `f`, and check you stay at 25 fps or more | Redo with `y`. Add an immediate wand toggle gesture: on the drawing hand, extend only the index finger and thumb into an L shape to turn the wand off; fold the thumb back down to turn the wand on again. |
-| Sat 5 Dec | First-run tutorial overlay that fades after about 10 seconds | Brief visual flash when the wand toggles on or off |
-| Sun 6 Dec | README: screenshots or a GIF, plus a feature list | Code tidy pass: remove dead code, check line count, format |
-| Mon 7 Dec | Full run-through: test every gesture for 10 minutes, fix the top 3 annoyances | Tag **v0.2**, final push, write a "what's next" list |
+| Fri 4 Dec | [Done] FPS counter with `f`, and check you stay at 25 fps or more | [Done] Redo with `y`. Add an immediate wand toggle gesture: on the drawing hand, extend only the index finger and thumb into an L shape to turn the wand off; fold the thumb back down to turn the wand on again. |
+| Sat 5 Dec | [Done] First-run tutorial overlay that fades after about 10 seconds | [Done] Brief visual flash when the wand toggles on or off |
+| Sun 6 Dec | [Done] README: screenshots or a GIF, plus a feature list | [Done] Code tidy pass: remove dead code, check line count, format |
+| Mon 7 Dec | Full run-through: test every gesture for 10 minutes, fix the top 3 annoyances, and choose the highest-value deferred item | If the final run-through passes, tag **v0.2**, make the final push, and write a "what's next" list |
 
 ## Deferred backlog
 
@@ -45,7 +45,7 @@ Status notes: `[Done]` means implemented and reviewed, `[Deferred]` means moved 
 ## Checkpoints
 - **Sun 29 Nov:** everything so far saves, undoes and survives a restart.
 - **Mon 30 Nov:** gestures are tested and week 1 is pushed.
-- **Mon 7 Dec:** v0.2 tagged, with README demo.
+- **Mon 7 Dec:** final run-through complete; tag v0.2 only if the release checks pass, with the deferred backlog documented.
 
 ## If you fall behind
 Drop, in this order: the glow brush, the rainbow brush, recording, the tutorial overlay. Never drop the tests (30 Nov) or the final run-through (7 Dec).
