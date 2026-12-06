@@ -595,10 +595,6 @@ while True:
         shape_hold_since = None
         shape_locked = False
         shape_anchor = None
-        current_points = []
-        shape_hold_since = None
-        shape_locked = False
-        shape_anchor = None
     if key == ord("s"):
         try:
             save_drawing(canvas)
