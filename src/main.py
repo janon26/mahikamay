@@ -396,7 +396,9 @@ while True:
         size_min, size_max = (MIN_ERASER, MAX_ERASER) if eraser_active else (MIN_BRUSH, MAX_BRUSH)
         target_size = float(np.interp(pinch, (0.15, 1.0), (size_min, size_max)))
         pinch_size = target_size if pinch_size is None else pinch_size + BRUSH_SMOOTHING * (target_size - pinch_size)
-        if active_kind != pinch_kind or brush_candidate is None or abs(target_size - brush_candidate) > BRUSH_STABLE_TOLERANCE:
+        # Compare the smoothed value here. Comparing the raw target made small
+        # tracking fluctuations restart the confirmation timer continuously.
+        if active_kind != pinch_kind or brush_candidate is None or abs(pinch_size - brush_candidate) > BRUSH_STABLE_TOLERANCE:
             pinch_kind = active_kind
             brush_candidate = pinch_size
             brush_candidate_since = time.time()
