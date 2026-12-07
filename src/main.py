@@ -167,7 +167,7 @@ def save_drawing(canvas):
     """Save the ink as a transparent PNG, leaving the empty canvas transparent."""
     drawings_dir = SETTINGS_FILE.parent / "drawings"
     drawings_dir.mkdir(exist_ok=True)
-    filename = drawings_dir / f"drawing_{time.strftime('%Y%m%d_%H%M%S')}.png"
+    filename = drawings_dir / f"drawing_{time.time_ns()}.png"
     alpha = np.where(canvas.any(axis=2), 255, 0).astype(np.uint8)
     image = np.dstack((canvas, alpha))
     if not cv2.imwrite(str(filename), image):
