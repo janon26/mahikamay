@@ -235,7 +235,7 @@ def parse_args():
 
 def on_mouse(event, x, y, flags, param):
     global mouse
-    mouse = (x, y)
+    mouse = (x, y) if event == cv2.EVENT_MOUSEMOVE else (-1, -1)
 
 
 def draw_help(frame):
