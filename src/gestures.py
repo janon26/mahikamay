@@ -28,13 +28,17 @@ def index_fully_extended(hand):
     return finger_fully_extended(hand, 8, 5)
 
 
+def thumb_extended(hand):
+    """Return whether the thumb is clearly extended from its base joint."""
+    return bool(hand) and math.dist(hand[4], hand[0]) > 1.6 * max(math.dist(hand[2], hand[0]), 1)
+
+
 def l_pose(hand):
     """Return whether only the index and thumb form a separated L."""
     if not hand or not index_fully_extended(hand) or any(finger_up(hand, tip) for tip in (12, 16, 20)):
         return False
-    thumb_extended = math.dist(hand[4], hand[0]) > 1.25 * max(math.dist(hand[2], hand[0]), 1)
     palm = max(math.dist(hand[0], hand[9]), 1)
-    return thumb_extended and math.dist(hand[4], hand[8]) > 0.45 * palm
+    return thumb_extended(hand) and math.dist(hand[4], hand[8]) > 0.65 * palm
 
 
 def index_only_pose(hand):

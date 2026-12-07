@@ -18,7 +18,7 @@ from config import (
 )
 from gestures import (
     eraser_pose, fingers_down, fist_pose, index_fully_extended,
-    index_only_pose, l_pose, open_palm_pose, pinky_only_pose,
+    index_only_pose, l_pose, open_palm_pose, pinky_only_pose, thumb_extended,
     pinch_ratio,
 )
 from hand_tracker import HAND_LINES, HandTracker
@@ -432,7 +432,7 @@ while True:
         wand, l_toggle_latched, draw_armed = False, True, False
         toggle_flash_until = time.time() + TOGGLE_FLASH_SECS
         toggle_flash_color = (0, 0, 255)
-    elif l_toggle_latched and index_only_pose(right) and not l_toggle:
+    elif l_toggle_latched and index_only_pose(right) and not thumb_extended(right):
         wand, l_toggle_latched, draw_armed = True, False, False
         toggle_flash_until = time.time() + TOGGLE_FLASH_SECS
         toggle_flash_color = (0, 255, 0)

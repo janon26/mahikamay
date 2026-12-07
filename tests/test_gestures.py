@@ -17,6 +17,7 @@ from gestures import (  # noqa: E402
     open_palm_pose,
     pinky_only_pose,
     pinch_ratio,
+    thumb_extended,
 )
 
 
@@ -91,7 +92,20 @@ class GestureTests(unittest.TestCase):
         set_finger(points, 8, 6, extended=True)
 
         self.assertTrue(l_pose(points))
+        self.assertTrue(thumb_extended(points))
         points[4] = (2, 0)
+        self.assertFalse(l_pose(points))
+        self.assertFalse(thumb_extended(points))
+
+    def test_normal_index_drawing_pose_is_not_an_l(self):
+        points = hand()
+        points[5] = (0, 0)
+        points[2] = (2, 0)
+        points[4] = (3, 0)
+        set_finger(points, 8, 6, extended=True)
+
+        self.assertTrue(index_only_pose(points))
+        self.assertFalse(thumb_extended(points))
         self.assertFalse(l_pose(points))
 
     def test_fist_and_open_palm_are_opposites(self):
