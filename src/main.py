@@ -598,7 +598,7 @@ while True:
         tip_history.clear()
         save_message = "Mirror on" if mirror_mode else "Mirror off"
         save_message_until = time.time() + 1.0
-    if key == ord(" "):
+    if key in (ord(" "), ord("c"), ord("C")):
         canvas[:] = 0
         strokes.clear()
         redo_actions.clear()
