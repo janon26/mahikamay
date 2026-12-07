@@ -63,4 +63,4 @@ Before tagging `v0.2`, all six deferred features must be implemented or explicit
 - **Fri 18 Dec:** final run-through complete; tag v0.2 only if the release checks pass, with the deferred backlog resolved or documented.
 
 ## If you fall behind
-Drop, in this order: the glow brush, the rainbow brush, recording, the tutorial overlay. Never drop the tests (30 Nov) or the final run-through (7 Dec).
+Drop, in this order: the glow brush, the rainbow brush, recording, the tutorial overlay. Never drop the tests (30 Nov) or the final run-through (18 Dec).
