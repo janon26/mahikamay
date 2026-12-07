@@ -31,7 +31,7 @@ Status notes: `[Done]` means implemented and reviewed, `[Deferred]` means moved 
 | Fri 4 Dec | [Done] FPS counter with `f`, and check you stay at 25 fps or more | [Done] Redo with `y`. Add an immediate wand toggle gesture: on the drawing hand, extend only the index finger and thumb into an L shape to turn the wand off; fold the thumb back down to turn the wand on again. |
 | Sat 5 Dec | [Done] First-run tutorial overlay that fades after about 10 seconds | [Done] Brief visual flash when the wand toggles on or off |
 | Sun 6 Dec | [Done] README: screenshots or a GIF, plus a feature list | [Done] Code tidy pass: remove dead code, check line count, format |
-| Mon 7 Dec | Full run-through: test every gesture for 10 minutes, fix the top 3 annoyances, and choose the highest-value deferred item | If the final run-through passes, tag **v0.2**, make the final push, and write a "what's next" list |
+| Mon 7 Dec | [Done] Full run-through: test every gesture for 10 minutes, fix the top 3 annoyances, and choose the highest-value deferred item | [Done] If the final run-through passes, tag **v0.2**, make the final push, and write a "what's next" list |
 
 ## Deferred backlog
 
