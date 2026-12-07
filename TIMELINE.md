@@ -1,6 +1,6 @@
 # MahiKamay: 2-Week Improvement Timeline
 
-**24 Nov 2026 to 7 Dec 2026**, two sessions a day (28 in total), about 30 to 45 minutes each.
+**24 Nov 2026 to 18 Dec 2026**, two sessions a day, about 30 to 45 minutes each.
 
 ## How to use this
 - One small improvement per session. If one runs long, shrink it, don't spill it into the next slot.
@@ -21,7 +21,7 @@ Status notes: `[Done]` means implemented and reviewed, `[Deferred]` means moved 
 | Sun 29 Nov | Move tunable numbers (timings, thresholds, sizes) into one `config.py`                                                         | Friendly error if no camera is found, plus a `--camera N` option                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | Mon 30 Nov | Move gesture checks (finger up, together, pinch) into `gestures.py` as pure functions                                          | Unit tests for those gestures using fake landmark data. Review week 1, push                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 
-## Week 2 (1 to 7 Dec): new features and polish
+## Extended schedule (1 to 18 Dec): deferred features and release
 
 | Date | Morning | Evening |
 |---|---|---|
@@ -31,9 +31,22 @@ Status notes: `[Done]` means implemented and reviewed, `[Deferred]` means moved 
 | Fri 4 Dec | [Done] FPS counter with `f`, and check you stay at 25 fps or more | [Done] Redo with `y`. Add an immediate wand toggle gesture: on the drawing hand, extend only the index finger and thumb into an L shape to turn the wand off; fold the thumb back down to turn the wand on again. |
 | Sat 5 Dec | [Done] First-run tutorial overlay that fades after about 10 seconds | [Done] Brief visual flash when the wand toggles on or off |
 | Sun 6 Dec | [Done] README: screenshots or a GIF, plus a feature list | [Done] Code tidy pass: remove dead code, check line count, format |
-| Mon 7 Dec | [Done] Full run-through: test every gesture for 10 minutes, fix the top 3 annoyances, and choose the highest-value deferred item | [Done] If the final run-through passes, tag **v0.2**, make the final push, and write a "what's next" list |
+| Mon 7 Dec | [Done] Full run-through; test every gesture for 10 minutes and identify the highest-priority deferred feature | [Done] Keep `v0.2` release preparation paused until the deferred work is complete |
+| Tue 8 Dec | Implement stable left/right hand assignment with screen-side fallback | Test hand assignment while hands enter, leave, cross, and re-enter the camera view |
+| Wed 9 Dec | Add pinch calibration with `k`; record minimum and maximum pinch distances | Test calibration across different hand distances and confirm brush/eraser sizing remains stable |
+| Thu 10 Dec | Add glow brush mode with `g`, using a soft halo without changing stored stroke data | Test glow mode with drawing, erasing, undo, shape polishing, and transparent PNG saving |
+| Fri 11 Dec | Add rainbow brush mode with `w`, cycling colour while drawing | Test rainbow strokes, undo/redo, shape polishing, mirror mode, and colour-selection interactions |
+| Sat 12 Dec | Add background modes with `b`: live camera, dark canvas, and whiteboard | Test switching backgrounds while drawing and confirm saved transparent PNGs remain correct |
+| Sun 13 Dec | Add MP4 session recording with `r`, including camera frames and drawing overlay | Test start/stop recording, restart behavior, unavailable-camera handling, and output file creation |
+| Mon 14 Dec | Integrate all six deferred features and resolve keyboard/gesture conflicts | Run a complete feature interaction test across drawing, erasing, resizing, colours, shapes, undo/redo, mirror, backgrounds, glow, rainbow, and recording |
+| Tue 15 Dec | Fix the three most important issues found during integration testing | Perform a second targeted test pass and document any known limitations |
+| Wed 16 Dec | Performance and reliability pass: confirm FPS, camera switching, restart behavior, and memory stability | Test a longer 10–15 minute session and verify recordings, saved drawings, and settings persistence |
+| Thu 17 Dec | Release-candidate cleanup: remove dead code, format files, update README, and check controls | Run the full regression checklist and prepare the `v0.2` tag |
+| Fri 18 Dec | Final manual run-through of every gesture and keyboard control | If all checks pass, tag `v0.2`, push the final release, and write the next-steps list |
 
-## Deferred backlog
+## Deferred backlog and acceptance criteria
+
+The following items are scheduled above and should be marked `[Done]` as they are completed:
 
 - Stable left/right hand labels across frames, with screen-side fallback.
 - Pinch-range calibration with `k`.
@@ -42,10 +55,12 @@ Status notes: `[Done]` means implemented and reviewed, `[Deferred]` means moved 
 - Background modes with `b`: camera, dark, and whiteboard.
 - Session recording to MP4 with `r`.
 
+Before tagging `v0.2`, all six deferred features must be implemented or explicitly documented as excluded, existing drawing behavior must still work, automated tests must pass, and the full manual gesture regression test must succeed.
+
 ## Checkpoints
 - **Sun 29 Nov:** everything so far saves, undoes and survives a restart.
 - **Mon 30 Nov:** gestures are tested and week 1 is pushed.
-- **Mon 7 Dec:** final run-through complete; tag v0.2 only if the release checks pass, with the deferred backlog documented.
+- **Fri 18 Dec:** final run-through complete; tag v0.2 only if the release checks pass, with the deferred backlog resolved or documented.
 
 ## If you fall behind
 Drop, in this order: the glow brush, the rainbow brush, recording, the tutorial overlay. Never drop the tests (30 Nov) or the final run-through (7 Dec).
