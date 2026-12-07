@@ -104,6 +104,7 @@ For brush and eraser sizing, hold the desired pinch position steady until the co
 | Key | Action |
 | --- | --- |
 | `Space` | Clear the canvas |
+| `c` | Clear the canvas |
 | `s` | Save a transparent PNG to `drawings/` |
 | `u` | Undo the latest action |
 | `y` | Redo the latest undone action |
