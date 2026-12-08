@@ -66,6 +66,18 @@ class GestureTests(unittest.TestCase):
 
         self.assertEqual(hands["Left"][0], (500, 20))
 
+    def test_hand_assignment_reassigns_a_reentering_hand_by_side(self):
+        previous = {"Right": (180, 20), "Left": (460, 20)}
+        absent = assign_hands([], 640, previous)
+        reentered = assign_hands(
+            [{"label": "", "points": [(120, 20)]}, {"label": "", "points": [(520, 20)]}],
+            640,
+            absent,
+        )
+
+        self.assertEqual(reentered["Right"][0], (120, 20))
+        self.assertEqual(reentered["Left"][0], (520, 20))
+
     def test_finger_up_and_extension(self):
         points = hand()
         points[5] = (0, 0)
