@@ -19,6 +19,7 @@ from gestures import (  # noqa: E402
     pinch_ratio,
     thumb_extended,
 )
+from hand_tracker import assign_hands  # noqa: E402
 
 
 def hand():
@@ -34,6 +35,15 @@ def set_finger(points, tip, pip, *, extended):
 
 
 class GestureTests(unittest.TestCase):
+    def test_hand_assignment_uses_screen_side_for_new_hands(self):
+        hands = assign_hands([
+            {"label": "", "points": [(100, 20)]},
+            {"label": "", "points": [(500, 20)]},
+        ], 640)
+
+        self.assertEqual(hands["Right"][0], (100, 20))
+        self.assertEqual(hands["Left"][0], (500, 20))
+
     def test_finger_up_and_extension(self):
         points = hand()
         points[5] = (0, 0)

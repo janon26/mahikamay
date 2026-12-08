@@ -11,6 +11,36 @@ MODEL = Path(__file__).resolve().parent.parent / "models" / "hand_landmarker.tas
 HAND_LINES = [(c.start, c.end) for c in vision.HandLandmarksConnections.HAND_CONNECTIONS]
 
 
+def _wrist(points):
+    return points[0]
+
+
+def assign_hands(candidates, width, previous=None):
+    """Assign detected hands to physical Left/Right roles.
+
+    Previous wrist positions win while a hand remains visible; screen side is
+    the deterministic fallback for new or ambiguous hands.
+    """
+    previous = previous or {}
+    result = {}
+    unused = list(candidates)
+    for role, old_point in previous.items():
+        if not unused:
+            break
+        candidate = min(unused, key=lambda item: sum((a - b) ** 2 for a, b in zip(_wrist(item["points"]), old_point)))
+        result[role] = candidate["points"]
+        unused.remove(candidate)
+
+    for candidate in unused:
+        raw_label = candidate.get("label")
+        role = raw_label if raw_label in ("Left", "Right") and raw_label not in result else None
+        if role is None:
+            role = "Right" if _wrist(candidate["points"])[0] < width / 2 else "Left"
+        if role not in result:
+            result[role] = candidate["points"]
+    return result
+
+
 class HandTracker:
     def __init__(self):
         if not MODEL.exists():
