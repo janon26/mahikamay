@@ -19,7 +19,7 @@ from gestures import (  # noqa: E402
     pinch_ratio,
     thumb_extended,
 )
-from hand_tracker import assign_hands  # noqa: E402
+from hand_assignment import assign_hands  # noqa: E402
 
 
 def hand():
