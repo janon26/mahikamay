@@ -44,6 +44,28 @@ class GestureTests(unittest.TestCase):
         self.assertEqual(hands["Right"][0], (100, 20))
         self.assertEqual(hands["Left"][0], (500, 20))
 
+    def test_hand_assignment_keeps_roles_when_hands_cross(self):
+        first = assign_hands([
+            {"label": "", "points": [(180, 20)]},
+            {"label": "", "points": [(460, 20)]},
+        ], 640)
+        crossed = assign_hands([
+            {"label": "", "points": [(430, 20)]},
+            {"label": "", "points": [(210, 20)]},
+        ], 640, {role: points[0] for role, points in first.items()})
+
+        self.assertEqual(crossed["Right"][0], (210, 20))
+        self.assertEqual(crossed["Left"][0], (430, 20))
+
+    def test_hand_assignment_falls_back_after_a_hand_leaves(self):
+        hands = assign_hands(
+            [{"label": "", "points": [(500, 20)]}],
+            640,
+            {"Right": (180, 20), "Left": (460, 20)},
+        )
+
+        self.assertEqual(hands["Left"][0], (500, 20))
+
     def test_finger_up_and_extension(self):
         points = hand()
         points[5] = (0, 0)

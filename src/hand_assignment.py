@@ -3,7 +3,7 @@ def assign_hands(candidates, width, previous=None):
     previous = previous or {}
     result = {}
     unused = list(candidates)
-    for role, old_point in previous.items():
+    for role, old_point in previous.items() if len(unused) == len(previous) == 2 else []:
         if not unused:
             break
         candidate = min(

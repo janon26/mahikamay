@@ -364,7 +364,7 @@ while True:
         canvas = np.zeros_like(frame)
 
     hands = tracker.detect(frame, (time.time() - start) * 1000)
-    left, right = hands.get("Right"), hands.get("Left")  # swapped: MediaPipe's labels are mirrored here
+    left, right = hands.get("Left"), hands.get("Right")
 
     # Left pinky only up: open the colour menu and pick by pinky tilt (the pinky being up also pauses brush size).
     # The pinky counts as up when extended in any direction, so it can point sideways to reach violet.

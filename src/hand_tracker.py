@@ -14,6 +14,7 @@ HAND_LINES = [(c.start, c.end) for c in vision.HandLandmarksConnections.HAND_CON
 
 class HandTracker:
     def __init__(self):
+        self.previous = {}
         if not MODEL.exists():
             MODEL.parent.mkdir(exist_ok=True)
             urllib.request.urlretrieve(URL, MODEL)
@@ -33,7 +34,13 @@ class HandTracker:
         image = mp.Image(image_format=mp.ImageFormat.SRGB, data=cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
         h, w = frame.shape[:2]
         found = self.landmarker.detect_for_video(image, int(ms))
-        return {
-            side[0].category_name: [(int(p.x * w), int(p.y * h)) for p in pts]
+        candidates = [
+            {
+                "label": side[0].category_name,
+                "points": [(int(p.x * w), int(p.y * h)) for p in pts],
+            }
             for side, pts in zip(found.handedness, found.hand_landmarks)
-        }
+        ]
+        hands = assign_hands(candidates, w, self.previous)
+        self.previous = {role: points[0] for role, points in hands.items()}
+        return hands
