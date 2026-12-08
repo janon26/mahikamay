@@ -9,6 +9,7 @@ MahiKamay turns a webcam feed into a magical drawing canvas. MediaPipe tracks yo
 - Draw with a tracked index fingertip.
 - Smooth fingertip movement to reduce jitter.
 - Change brush size with a left-hand pinch.
+- Keep left/right hand roles stable when hands cross or briefly leave the frame.
 - Select colours with an extended left pinky.
 - Erase with the right index and middle fingers together.
 - Adjust eraser size with the left-hand pinch or `[` and `]`.
