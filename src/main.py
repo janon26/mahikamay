@@ -264,9 +264,13 @@ def draw_help(frame):
         cv2.FONT_HERSHEY_SIMPLEX, 0.5 * k, white, max(int(1.5 * k), 1), cv2.LINE_AA,
     )
     if math.dist(mouse, center) <= r:
-        x0, y1 = int(8 * k), center[1] - r - int(8 * k)
-        y0 = y1 - int((len(HELP) * 22 + 16) * k)
-        frame[y0:y1, x0 : x0 + int(330 * k)] //= 3  # darken the area behind the text
+        margin = max(int(8 * k), 4)
+        x0 = margin
+        y1 = max(margin, center[1] - r - margin)
+        panel_height = int((len(HELP) * 22 + 16) * k)
+        y0 = max(margin, y1 - panel_height)
+        x1 = min(frame.shape[1] - margin, x0 + int(330 * k))
+        frame[y0:y1, x0:x1] //= 3  # darken the area behind the text
         for i, line in enumerate(HELP):
             cv2.putText(
                 frame, line, (x0 + int(10 * k), y0 + int((28 + i * 22) * k)),
