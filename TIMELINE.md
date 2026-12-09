@@ -33,7 +33,7 @@ Status notes: `[Done]` means implemented and reviewed, `[Deferred]` means moved 
 | Sun 6 Dec | [Done] README: screenshots or a GIF, plus a feature list | [Done] Code tidy pass: remove dead code, check line count, format |
 | Mon 7 Dec | [Done] Full run-through; test every gesture for 10 minutes and identify the highest-priority deferred feature | [Done] Keep `v0.2` release preparation paused until the deferred work is complete |
 | Tue 8 Dec | [Done] Implement stable left/right hand assignment with screen-side fallback | [Done] Test hand assignment while hands enter, leave, cross, and re-enter the camera view |
-| Wed 9 Dec | Add pinch calibration with `k`; record minimum and maximum pinch distances | Test calibration across different hand distances and confirm brush/eraser sizing remains stable |
+| Wed 9 Dec | [Done] Add pinch calibration with `k`; record minimum and maximum pinch distances | [Done] Test calibration across different hand distances and confirm brush/eraser sizing remains stable |
 | Thu 10 Dec | Add glow brush mode with `g`, using a soft halo without changing stored stroke data | Test glow mode with drawing, erasing, undo, shape polishing, and transparent PNG saving |
 | Fri 11 Dec | Add rainbow brush mode with `w`, cycling colour while drawing | Test rainbow strokes, undo/redo, shape polishing, mirror mode, and colour-selection interactions |
 | Sat 12 Dec | Add background modes with `b`: live camera, dark canvas, and whiteboard | Test switching backgrounds while drawing and confirm saved transparent PNGs remain correct |
