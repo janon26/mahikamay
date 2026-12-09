@@ -17,6 +17,7 @@ from gestures import (  # noqa: E402
     open_palm_pose,
     pinky_only_pose,
     pinch_ratio,
+    pinch_size,
     valid_pinch_bounds,
     thumb_extended,
 )
@@ -173,6 +174,11 @@ class GestureTests(unittest.TestCase):
         self.assertFalse(valid_pinch_bounds(None, 0.8, 0.2))
         self.assertFalse(valid_pinch_bounds(0.4, 0.5, 0.2))
         self.assertTrue(valid_pinch_bounds(0.2, 0.8, 0.2))
+
+    def test_calibrated_pinch_maps_to_stable_size_limits(self):
+        self.assertEqual(pinch_size(0.1, 0.2, 0.8, 8, 40), 8)
+        self.assertEqual(pinch_size(0.9, 0.2, 0.8, 8, 40), 40)
+        self.assertAlmostEqual(pinch_size(0.5, 0.2, 0.8, 8, 40), 24)
 
 
 if __name__ == "__main__":

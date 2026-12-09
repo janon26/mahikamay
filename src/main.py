@@ -20,7 +20,7 @@ from config import (
 from gestures import (
     eraser_pose, fingers_down, fist_pose, index_fully_extended,
     index_only_pose, l_pose, open_palm_pose, pinky_only_pose, thumb_extended,
-    pinch_ratio, valid_pinch_bounds,
+    pinch_ratio, pinch_size, valid_pinch_bounds,
 )
 from hand_tracker import HAND_LINES, HandTracker
 
@@ -423,7 +423,7 @@ while True:
             pinch_kind = None
         active_kind = "eraser" if eraser_active else "brush"
         size_min, size_max = (MIN_ERASER, MAX_ERASER) if eraser_active else (MIN_BRUSH, MAX_BRUSH)
-        target_size = float(np.interp(pinch, (pinch_min, pinch_max), (size_min, size_max)))
+        target_size = pinch_size(pinch, pinch_min, pinch_max, size_min, size_max)
         pinch_size = target_size if pinch_size is None else pinch_size + BRUSH_SMOOTHING * (target_size - pinch_size)
         # Compare the smoothed value here. Comparing the raw target made small
         # tracking fluctuations restart the confirmation timer continuously.

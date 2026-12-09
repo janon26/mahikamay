@@ -74,6 +74,12 @@ def valid_pinch_bounds(low, high, minimum_span):
     return low is not None and high is not None and high - low >= minimum_span
 
 
+def pinch_size(ratio, low, high, minimum, maximum):
+    """Map a calibrated pinch ratio to a bounded brush or eraser size."""
+    ratio = min(max(ratio, low), high)
+    return minimum + (maximum - minimum) * (ratio - low) / (high - low)
+
+
 def pinky_only_pose(hand):
     """Return whether only a slightly bent pinky is extended."""
     return bool(hand) and finger_fully_extended(hand, 20, 17, 1.7) and not any(
