@@ -223,6 +223,7 @@ HELP = [
     "BRUSH SIZE: left thumb + index pinch",
     "   (other 3 fingers folded)",
     "CALIBRATE: k, close then open pinch",
+    "TUTORIAL: t = show tutorial again",
     "COLOR: left pinky only up,",
     "   tilt it left/right to pick",
     "q = quit    spacebar = clear",
@@ -642,6 +643,8 @@ while True:
         calibration_low = calibration_high = None
         save_message = "Pinch calibration: close, then open"
         save_message_until = time.time() + CALIBRATION_SECS
+    if key in (ord("t"), ord("T")):
+        tutorial_until = time.time() + TUTORIAL_SECS
     if key in (ord(" "), ord("c"), ord("C")):
         canvas[:] = 0
         strokes.clear()
