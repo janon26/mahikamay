@@ -354,7 +354,7 @@ brush = brush_size * scale
 brush_candidate = None
 brush_candidate_since = None
 brush_candidate_confirmed = False
-pinch_size = None
+smoothed_pinch_size = None
 eraser_size = float(ERASE_RADIUS)
 pinch_kind = None
 adjustment_session = False
@@ -419,17 +419,17 @@ while True:
             brush_candidate = None
             brush_candidate_since = None
             brush_candidate_confirmed = False
-            pinch_size = None
+            smoothed_pinch_size = None
             pinch_kind = None
         active_kind = "eraser" if eraser_active else "brush"
         size_min, size_max = (MIN_ERASER, MAX_ERASER) if eraser_active else (MIN_BRUSH, MAX_BRUSH)
         target_size = pinch_size(pinch, pinch_min, pinch_max, size_min, size_max)
-        pinch_size = target_size if pinch_size is None else pinch_size + BRUSH_SMOOTHING * (target_size - pinch_size)
+        smoothed_pinch_size = target_size if smoothed_pinch_size is None else smoothed_pinch_size + BRUSH_SMOOTHING * (target_size - smoothed_pinch_size)
         # Compare the smoothed value here. Comparing the raw target made small
         # tracking fluctuations restart the confirmation timer continuously.
-        if active_kind != pinch_kind or brush_candidate is None or abs(pinch_size - brush_candidate) > BRUSH_STABLE_TOLERANCE:
+        if active_kind != pinch_kind or brush_candidate is None or abs(smoothed_pinch_size - brush_candidate) > BRUSH_STABLE_TOLERANCE:
             pinch_kind = active_kind
-            brush_candidate = pinch_size
+            brush_candidate = smoothed_pinch_size
             brush_candidate_since = time.time()
             brush_candidate_confirmed = False
         elif not brush_candidate_confirmed and time.time() - brush_candidate_since >= BRUSH_CONFIRM_SECS:
@@ -444,7 +444,7 @@ while True:
         brush_candidate = None
         brush_candidate_since = None
         brush_candidate_confirmed = False
-        pinch_size = None
+        smoothed_pinch_size = None
         pinch_kind = None
 
     # Right hand: all the gestures.
