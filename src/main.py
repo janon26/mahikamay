@@ -357,6 +357,10 @@ pinch_size = None
 eraser_size = float(ERASE_RADIUS)
 pinch_kind = None
 adjustment_session = False
+pinch_min, pinch_max = settings["pinch_min"], settings["pinch_max"]
+calibrating = False
+calibration_started = 0.0
+calibration_low = calibration_high = None
 selected_color = settings["color_index"]
 ink = COLORS[selected_color]  # current colour
 pinky_angle = None  # smoothed tilt of the left pinky while the colour menu is open
@@ -395,6 +399,19 @@ while True:
     # Left hand: pinch thumb and index together or apart to preview a brush or eraser size.
     # The size commits only after the pinch position stays steady for a moment.
     adjustment_pose = fingers_down(left) and not pinky_only
+    pinch = pinch_ratio(left)
+    if calibrating and pinch is not None:
+        calibration_low = pinch if calibration_low is None else min(calibration_low, pinch)
+        calibration_high = pinch if calibration_high is None else max(calibration_high, pinch)
+        if now - calibration_started >= CALIBRATION_SECS:
+            if calibration_high - calibration_low >= PINCH_MIN_SPAN:
+                pinch_min, pinch_max = calibration_low, calibration_high
+                save_settings(brush_size, selected_color, True, pinch_min, pinch_max)
+                save_message = "Pinch calibrated"
+            else:
+                save_message = "Move pinch wider and retry"
+            save_message_until = now + 1.5
+            calibrating = False
     if adjustment_pose:
         if not adjustment_session:
             adjustment_session = True
@@ -403,10 +420,9 @@ while True:
             brush_candidate_confirmed = False
             pinch_size = None
             pinch_kind = None
-        pinch = pinch_ratio(left)
         active_kind = "eraser" if eraser_active else "brush"
         size_min, size_max = (MIN_ERASER, MAX_ERASER) if eraser_active else (MIN_BRUSH, MAX_BRUSH)
-        target_size = float(np.interp(pinch, (0.15, 1.0), (size_min, size_max)))
+        target_size = float(np.interp(pinch, (pinch_min, pinch_max), (size_min, size_max)))
         pinch_size = target_size if pinch_size is None else pinch_size + BRUSH_SMOOTHING * (target_size - pinch_size)
         # Compare the smoothed value here. Comparing the raw target made small
         # tracking fluctuations restart the confirmation timer continuously.
@@ -617,6 +633,12 @@ while True:
         tip_history.clear()
         save_message = "Mirror on" if mirror_mode else "Mirror off"
         save_message_until = time.time() + 1.0
+    if key in (ord("k"), ord("K")):
+        calibrating = True
+        calibration_started = time.time()
+        calibration_low = calibration_high = None
+        save_message = "Pinch calibration: close, then open"
+        save_message_until = time.time() + CALIBRATION_SECS
     if key in (ord(" "), ord("c"), ord("C")):
         canvas[:] = 0
         strokes.clear()
@@ -658,7 +680,7 @@ while True:
         prev = None
         tip_history.clear()
 
-save_settings(brush_size, selected_color, True)
+save_settings(brush_size, selected_color, True, pinch_min, pinch_max)
 cap.release()
 cv2.destroyAllWindows()
 if restart_requested:
