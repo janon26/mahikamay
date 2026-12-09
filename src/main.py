@@ -13,7 +13,7 @@ from config import (
     CALIBRATION_SECS, PINCH_DEFAULT_MAX, PINCH_DEFAULT_MIN, PINCH_MIN_SPAN,
     CAMERA_INDEX, CAMERA_SIZE, CLEAR_SECS, COLORS, ERASE_RADIUS,
     ERASER_STEP, MAX_BRUSH, MAX_ERASER, MIN_BRUSH, MIN_ERASER,
-    SETTINGS_FILE, SHAPE_HOLD_SECS, SHAPE_MIN_POINTS, SHAPE_MIN_SIZE,
+    RESIZE_LOSS_GRACE_SECS, SETTINGS_FILE, SHAPE_HOLD_SECS, SHAPE_MIN_POINTS, SHAPE_MIN_SIZE,
     SMOOTHING_POINTS, TOGGLE_SECS, FPS_WINDOW_SECS, MIN_FPS, WINDOW,
     TUTORIAL_SECS, TOGGLE_FLASH_SECS,
 )
@@ -363,6 +363,7 @@ smoothed_pinch_size = None
 eraser_size = float(ERASE_RADIUS)
 pinch_kind = None
 adjustment_session = False
+adjustment_last_seen = 0.0
 pinch_min, pinch_max = settings["pinch_min"], settings["pinch_max"]
 calibrating = False
 calibration_started = 0.0
@@ -421,6 +422,7 @@ while True:
             save_message_until = now + 1.5
             calibrating = False
     if adjustment_pose:
+        adjustment_last_seen = now
         if not adjustment_session:
             adjustment_session = True
             brush_candidate = None
@@ -446,7 +448,7 @@ while True:
                 brush_size = brush_candidate
                 brush = brush_size * scale
             brush_candidate_confirmed = True
-    else:
+    elif not adjustment_session or now - adjustment_last_seen > RESIZE_LOSS_GRACE_SECS:
         adjustment_session = False
         brush_candidate = None
         brush_candidate_since = None
