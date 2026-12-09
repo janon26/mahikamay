@@ -10,6 +10,7 @@ import numpy as np
 
 from config import (
     BRUSH_CONFIRM_SECS, BRUSH_SMOOTHING, BRUSH_STABLE_TOLERANCE,
+    CALIBRATION_SECS, PINCH_DEFAULT_MAX, PINCH_DEFAULT_MIN, PINCH_MIN_SPAN,
     CAMERA_INDEX, CAMERA_SIZE, CLEAR_SECS, COLORS, ERASE_RADIUS,
     ERASER_STEP, MAX_BRUSH, MAX_ERASER, MIN_BRUSH, MIN_ERASER,
     SETTINGS_FILE, SHAPE_HOLD_SECS, SHAPE_MIN_POINTS, SHAPE_MIN_SIZE,
@@ -58,29 +59,40 @@ def mirror_actions(actions):
 
 def load_settings():
     """Load saved brush preferences, falling back to the defaults if needed."""
-    defaults = {"brush_size": 8.0, "color_index": 5, "tutorial_seen": False}
+    defaults = {
+        "brush_size": 8.0, "color_index": 5, "tutorial_seen": False,
+        "pinch_min": PINCH_DEFAULT_MIN, "pinch_max": PINCH_DEFAULT_MAX,
+    }
     try:
         with SETTINGS_FILE.open(encoding="utf-8") as file:
             saved = json.load(file)
         brush_size = float(saved.get("brush_size", defaults["brush_size"]))
         color_index = int(saved.get("color_index", defaults["color_index"]))
         tutorial_seen = bool(saved.get("tutorial_seen", defaults["tutorial_seen"]))
+        pinch_min = float(saved.get("pinch_min", defaults["pinch_min"]))
+        pinch_max = float(saved.get("pinch_max", defaults["pinch_max"]))
+        if pinch_max - pinch_min < PINCH_MIN_SPAN:
+            pinch_min, pinch_max = defaults["pinch_min"], defaults["pinch_max"]
         return {
             "brush_size": min(max(brush_size, MIN_BRUSH), MAX_BRUSH),
             "color_index": min(max(color_index, 0), len(COLORS) - 1),
             "tutorial_seen": tutorial_seen,
+            "pinch_min": pinch_min,
+            "pinch_max": pinch_max,
         }
     except (OSError, ValueError, TypeError, json.JSONDecodeError):
         return defaults
 
 
-def save_settings(brush_size, color_index, tutorial_seen=True):
+def save_settings(brush_size, color_index, tutorial_seen=True,
+                  pinch_min=PINCH_DEFAULT_MIN, pinch_max=PINCH_DEFAULT_MAX):
     """Save preferences without putting machine-specific state into Git."""
     try:
         with SETTINGS_FILE.open("w", encoding="utf-8") as file:
             json.dump(
                 {"brush_size": round(brush_size, 2), "color_index": color_index,
-                 "tutorial_seen": tutorial_seen},
+                 "tutorial_seen": tutorial_seen, "pinch_min": round(pinch_min, 4),
+                 "pinch_max": round(pinch_max, 4)},
                 file,
                 indent=2,
             )
