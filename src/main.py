@@ -53,7 +53,8 @@ def mirror_actions(actions):
             segments = [(mirror_point(start), mirror_point(end), color, thickness) for start, end, color, thickness in action[1]]
             mirrored.append(("stroke", segments))
         else:
-            mirrored.append(("erase", mirror_point(action[1]), action[2]))
+            segments = [(mirror_point(center), radius) for center, radius in action[1]]
+            mirrored.append(("erase", segments))
     return mirrored
 
 
@@ -118,7 +119,8 @@ def redraw_canvas(canvas, actions):
             for start, end, color, thickness in action[1]:
                 draw_brush_segment(canvas, start, end, color, thickness)
         else:
-            cv2.circle(canvas, action[1], action[2], 0, cv2.FILLED)
+            for center, radius in action[1]:
+                cv2.circle(canvas, center, radius, 0, cv2.FILLED)
 
 
 def add_action(action):
@@ -336,6 +338,7 @@ prev = None
 strokes = []
 redo_actions = []
 current_stroke = None
+current_erase = None
 current_points = []
 shape_hold_since = None
 shape_locked = False
@@ -482,6 +485,9 @@ while True:
     if mode != last_mode:
         if current_stroke:
             add_action(("stroke", current_stroke))
+        if current_erase:
+            add_action(("erase", current_erase))
+            current_erase = None
         current_stroke = None
         current_points = []
         shape_hold_since = None
@@ -503,6 +509,7 @@ while True:
         strokes.clear()
         redo_actions.clear()
         current_stroke = None
+        current_erase = None
         current_points = []
         shape_hold_since = None
         shape_locked = False
@@ -512,7 +519,9 @@ while True:
         eraser = mirror_point(((right[8][0] + right[12][0]) // 2, (right[8][1] + right[12][1]) // 2))
         eraser_radius = px(effective_eraser_size)
         cv2.circle(canvas, eraser, eraser_radius, 0, cv2.FILLED)
-        add_action(("erase", eraser, eraser_radius))
+        if current_erase is None:
+            current_erase = []
+        current_erase.append((eraser, eraser_radius))
     pt = right[8] if wand and draw_armed and index_only_pose(right) else None
     if pt:
         pt = mirror_point(pt)
@@ -632,6 +641,9 @@ while True:
         if current_stroke:
             add_action(("stroke", current_stroke))
             current_stroke = None
+        if current_erase:
+            add_action(("erase", current_erase))
+            current_erase = None
         mirror_mode = not mirror_mode
         strokes[:] = mirror_actions(strokes)
         canvas[:] = cv2.flip(canvas, 1)
@@ -656,6 +668,7 @@ while True:
         strokes.clear()
         redo_actions.clear()
         current_stroke = None
+        current_erase = None
         current_points = []
         shape_hold_since = None
         shape_locked = False
@@ -679,6 +692,9 @@ while True:
         if current_stroke:
             add_action(("stroke", current_stroke))
             current_stroke = None
+        if current_erase:
+            add_action(("erase", current_erase))
+            current_erase = None
         if strokes:
             redo_actions.append(strokes.pop())
             redraw_canvas(canvas, strokes)
