@@ -9,6 +9,7 @@ MahiKamay turns a webcam feed into a magical drawing canvas. MediaPipe tracks yo
 - Draw with a tracked index fingertip.
 - Smooth fingertip movement to reduce jitter.
 - Change brush size with a left-hand pinch.
+- Calibrate pinch sizing with `k` for different hand distances.
 - Keep left/right hand roles stable when hands cross or briefly leave the frame.
 - Select colours with an extended left pinky.
 - Erase with the right index and middle fingers together.
@@ -112,6 +113,7 @@ For brush and eraser sizing, hold the desired pinch position steady until the co
 | `f` | Show / hide the FPS counter |
 | `m` | Mirror / unmirror the canvas |
 | `[` / `]` | Decrease / increase eraser size |
+| `k` | Calibrate pinch range for brush and eraser sizing |
 | `h` | Hide / show the hand skeleton |
 | `r` | Restart the application |
 | `q` | Quit |

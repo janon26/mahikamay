@@ -222,6 +222,7 @@ HELP = [
     "RESTART: r = restart app",
     "BRUSH SIZE: left thumb + index pinch",
     "   (other 3 fingers folded)",
+    "CALIBRATE: k, close then open pinch",
     "COLOR: left pinky only up,",
     "   tilt it left/right to pick",
     "q = quit    spacebar = clear",
