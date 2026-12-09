@@ -20,7 +20,7 @@ from config import (
 from gestures import (
     eraser_pose, fingers_down, fist_pose, index_fully_extended,
     index_only_pose, l_pose, open_palm_pose, pinky_only_pose, thumb_extended,
-    pinch_ratio,
+    pinch_ratio, valid_pinch_bounds,
 )
 from hand_tracker import HAND_LINES, HandTracker
 
@@ -404,7 +404,7 @@ while True:
         calibration_low = pinch if calibration_low is None else min(calibration_low, pinch)
         calibration_high = pinch if calibration_high is None else max(calibration_high, pinch)
         if now - calibration_started >= CALIBRATION_SECS:
-            if calibration_high - calibration_low >= PINCH_MIN_SPAN:
+            if valid_pinch_bounds(calibration_low, calibration_high, PINCH_MIN_SPAN):
                 pinch_min, pinch_max = calibration_low, calibration_high
                 save_settings(brush_size, selected_color, True, pinch_min, pinch_max)
                 save_message = "Pinch calibrated"

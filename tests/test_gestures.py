@@ -17,6 +17,7 @@ from gestures import (  # noqa: E402
     open_palm_pose,
     pinky_only_pose,
     pinch_ratio,
+    valid_pinch_bounds,
     thumb_extended,
 )
 from hand_assignment import assign_hands  # noqa: E402
@@ -167,6 +168,11 @@ class GestureTests(unittest.TestCase):
         self.assertFalse(index_only_pose([]))
         self.assertFalse(eraser_pose([]))
         self.assertIsNone(pinch_ratio([]))
+
+    def test_pinch_calibration_requires_a_useful_range(self):
+        self.assertFalse(valid_pinch_bounds(None, 0.8, 0.2))
+        self.assertFalse(valid_pinch_bounds(0.4, 0.5, 0.2))
+        self.assertTrue(valid_pinch_bounds(0.2, 0.8, 0.2))
 
 
 if __name__ == "__main__":

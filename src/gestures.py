@@ -69,6 +69,11 @@ def pinch_ratio(hand):
     return math.dist(hand[4], hand[8]) / max(math.dist(hand[0], hand[9]), 1)
 
 
+def valid_pinch_bounds(low, high, minimum_span):
+    """Return whether a captured pinch range is wide enough to use."""
+    return low is not None and high is not None and high - low >= minimum_span
+
+
 def pinky_only_pose(hand):
     """Return whether only a slightly bent pinky is extended."""
     return bool(hand) and finger_fully_extended(hand, 20, 17, 1.7) and not any(
