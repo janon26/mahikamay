@@ -381,7 +381,9 @@ while True:
         canvas = np.zeros_like(frame)
 
     hands = tracker.detect(frame, (time.time() - start) * 1000)
-    left, right = hands.get("Left"), hands.get("Right")
+    # The mirrored camera feed makes MediaPipe's handedness labels appear
+    # opposite to the physical hands used by the controls.
+    left, right = hands.get("Right"), hands.get("Left")
 
     # Left pinky only up: open the colour menu and pick by pinky tilt (the pinky being up also pauses brush size).
     # The pinky counts as up when extended in any direction, so it can point sideways to reach violet.
