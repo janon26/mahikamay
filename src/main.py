@@ -16,6 +16,7 @@ from config import (
     RESIZE_LOSS_GRACE_SECS, SETTINGS_FILE, SHAPE_HOLD_SECS, SHAPE_MIN_POINTS, SHAPE_MIN_SIZE,
     SMOOTHING_POINTS, TOGGLE_SECS, FPS_WINDOW_SECS, MIN_FPS, WINDOW,
     TUTORIAL_SECS, TOGGLE_FLASH_SECS,
+    GLOW_RADIUS, GLOW_ALPHA,
 )
 from gestures import (
     eraser_pose, fingers_down, fist_pose, index_fully_extended,
@@ -23,6 +24,7 @@ from gestures import (
     pinch_ratio, pinch_size, valid_pinch_bounds,
 )
 from hand_tracker import HAND_LINES, HandTracker
+from rendering import draw_glow
 
 since = {}  # when each gesture started being held
 
@@ -221,6 +223,7 @@ HELP = [
     "CLEAR: both palms open, hold 1s",
     "UNDO: u = remove the last stroke",
     "SAVE: s = transparent PNG",
+    "GLOW: g = soft halo",
     "RESTART: r = restart app",
     "BRUSH SIZE: left thumb + index pinch",
     "   (other 3 fingers folded)",
@@ -348,6 +351,7 @@ save_message_until = 0.0
 restart_requested = False
 show_skeleton = True
 show_fps = False
+show_glow = False
 frame_times = deque()
 mirror_mode = False
 wand = False

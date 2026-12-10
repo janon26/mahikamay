@@ -34,5 +34,7 @@ SHAPE_MIN_POINTS = 12
 SHAPE_MIN_SIZE = 30
 TUTORIAL_SECS = 10.0
 TOGGLE_FLASH_SECS = 0.35
+GLOW_RADIUS = 18
+GLOW_ALPHA = 0.45
 
 SETTINGS_FILE = Path(__file__).resolve().parent.parent / "settings.json"
