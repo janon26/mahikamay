@@ -641,6 +641,10 @@ while True:
         show_skeleton = not show_skeleton
     if key in (ord("f"), ord("F")):
         show_fps = not show_fps
+    if key in (ord("g"), ord("G")):
+        show_glow = not show_glow
+        save_message = "Glow on" if show_glow else "Glow off"
+        save_message_until = time.time() + 1.0
     if key in (ord("m"), ord("M")):
         if current_stroke:
             add_action(("stroke", current_stroke))
