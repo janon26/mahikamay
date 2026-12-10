@@ -1,0 +1,27 @@
+import sys
+import unittest
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from rendering import draw_glow  # noqa: E402
+
+
+class RenderingTests(unittest.TestCase):
+    def test_glow_changes_only_the_display_frame(self):
+        frame = np.zeros((40, 40, 3), dtype=np.uint8)
+        draw_glow(frame, [((20, 10), (20, 30), (0, 0, 255), 4)], (0, 0, 255))
+
+        self.assertGreater(frame[:, :, 2].max(), 0)
+        self.assertEqual(frame[:, :, 1].max(), 0)
+
+    def test_empty_strokes_are_a_noop(self):
+        frame = np.zeros((10, 10, 3), dtype=np.uint8)
+        draw_glow(frame, [], (0, 0, 255))
+        self.assertEqual(frame.max(), 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
