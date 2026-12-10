@@ -20,6 +20,7 @@ MahiKamay turns a webcam feed into a magical drawing canvas. MediaPipe tracks yo
 - Show a live FPS counter with `f`.
 - Polish closed triangles, rectangles, circles, and ovals into cleaner shapes.
 - Save drawings as transparent PNG files.
+- Toggle a soft glow halo with `g` without changing saved stroke data.
 - Hide or show the hand-tracking skeleton.
 - Mirror the canvas with `m` for symmetrical drawing.
 - Remember brush size and selected colour between runs.
@@ -108,6 +109,7 @@ For brush and eraser sizing, hold the desired pinch position steady until the co
 | `Space` | Clear the canvas |
 | `c` | Clear the canvas |
 | `s` | Save a transparent PNG to `drawings/` |
+| `g` | Show / hide the glow halo |
 | `u` | Undo the latest action |
 | `y` | Redo the latest undone action |
 | `f` | Show / hide the FPS counter |
@@ -127,6 +129,7 @@ Uncertain scribbles are left unchanged. Polished shapes remain undoable with `u`
 ## Saved files
 
 - Drawings are saved as transparent PNGs in `drawings/`.
+- Glow is a display-only effect; saved PNGs contain the original solid strokes.
 - Brush size and selected colour are stored locally in the ignored `settings.json` file.
 - Camera access and hand tracking remain local to your computer.
 
