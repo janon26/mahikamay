@@ -593,6 +593,14 @@ while True:
 
     drawn = canvas.any(axis=2)
     frame[drawn] = canvas[drawn]
+    if show_glow:
+        glow_segments = [
+            segment
+            for action in strokes + ([('stroke', current_stroke)] if current_stroke else [])
+            if action[0] == "stroke"
+            for segment in action[1]
+        ]
+        draw_glow(frame, glow_segments, GLOW_RADIUS, GLOW_ALPHA)
     if show_skeleton:
         for pts in hands.values():
             for a, b in HAND_LINES:

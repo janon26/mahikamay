@@ -12,7 +12,7 @@ from rendering import draw_glow  # noqa: E402
 class RenderingTests(unittest.TestCase):
     def test_glow_changes_only_the_display_frame(self):
         frame = np.zeros((40, 40, 3), dtype=np.uint8)
-        draw_glow(frame, [((20, 10), (20, 30), (0, 0, 255), 4)], (0, 0, 255))
+        draw_glow(frame, [((20, 10), (20, 30), (0, 0, 255), 4)])
 
         self.assertGreater(frame[:, :, 2].max(), 0)
         self.assertEqual(frame[:, :, 1].max(), 0)
