@@ -2,6 +2,12 @@ import cv2
 import numpy as np
 
 
+def rainbow_color(hue):
+    """Return an OpenCV BGR colour for a hue on OpenCV's 0..179 scale."""
+    pixel = np.uint8([[[hue % 180, 255, 255]]])
+    return tuple(int(channel) for channel in cv2.cvtColor(pixel, cv2.COLOR_HSV2BGR)[0, 0])
+
+
 def draw_glow(frame, segments, radius=18, alpha=0.45):
     """Overlay a soft halo for stroke segments without changing the drawing data."""
     if not segments:

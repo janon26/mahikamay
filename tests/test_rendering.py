@@ -6,10 +6,14 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from rendering import draw_glow  # noqa: E402
+from rendering import draw_glow, rainbow_color  # noqa: E402
 
 
 class RenderingTests(unittest.TestCase):
+    def test_rainbow_wraps_and_changes_hue(self):
+        self.assertEqual(rainbow_color(0), rainbow_color(180))
+        self.assertNotEqual(rainbow_color(0), rainbow_color(60))
+
     def test_glow_changes_only_the_display_frame(self):
         frame = np.zeros((40, 40, 3), dtype=np.uint8)
         segments = [((20, 10), (20, 30), (0, 0, 255), 4)]
