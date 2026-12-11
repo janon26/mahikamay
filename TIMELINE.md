@@ -35,7 +35,7 @@ Status notes: `[Done]` means implemented and reviewed, `[Deferred]` means moved 
 | Tue 8 Dec | [Done] Implement stable left/right hand assignment with screen-side fallback | [Done] Test hand assignment while hands enter, leave, cross, and re-enter the camera view |
 | Wed 9 Dec | [Done] Add pinch calibration with `k`; record minimum and maximum pinch distances | [Done] Test calibration across different hand distances and confirm brush/eraser sizing remains stable |
 | Thu 10 Dec | [Done] Add glow brush mode with `g`, using a soft halo without changing stored stroke data | [Done] Test glow mode with drawing, erasing, undo, shape polishing, and transparent PNG saving |
-| Fri 11 Dec | Add rainbow brush mode with `w`, cycling colour while drawing | Test rainbow strokes, undo/redo, shape polishing, mirror mode, and colour-selection interactions |
+| Fri 11 Dec | [Done] Add rainbow brush mode with `w`, cycling colour while drawing | [Done] Test rainbow strokes, undo/redo, shape polishing, mirror mode, and colour-selection interactions |
 | Sat 12 Dec | Add background modes with `b`: live camera, dark canvas, and whiteboard | Test switching backgrounds while drawing and confirm saved transparent PNGs remain correct |
 | Sun 13 Dec | Add MP4 session recording with `r`, including camera frames and drawing overlay | Test start/stop recording, restart behavior, unavailable-camera handling, and output file creation |
 | Mon 14 Dec | Integrate all six deferred features and resolve keyboard/gesture conflicts | Run a complete feature interaction test across drawing, erasing, resizing, colours, shapes, undo/redo, mirror, backgrounds, glow, rainbow, and recording |
