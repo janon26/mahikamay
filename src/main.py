@@ -17,6 +17,7 @@ from config import (
     SMOOTHING_POINTS, TOGGLE_SECS, FPS_WINDOW_SECS, MIN_FPS, WINDOW,
     TUTORIAL_SECS, TOGGLE_FLASH_SECS,
     GLOW_RADIUS, GLOW_ALPHA,
+    RAINBOW_STEP,
 )
 from gestures import (
     eraser_pose, fingers_down, fist_pose, index_fully_extended,
@@ -24,7 +25,7 @@ from gestures import (
     pinch_ratio, pinch_size, valid_pinch_bounds,
 )
 from hand_tracker import HAND_LINES, HandTracker
-from rendering import draw_glow
+from rendering import draw_glow, rainbow_color
 
 since = {}  # when each gesture started being held
 
@@ -352,6 +353,8 @@ restart_requested = False
 show_skeleton = True
 show_fps = False
 show_glow = False
+rainbow_mode = False
+rainbow_hue = 0
 frame_times = deque()
 mirror_mode = False
 wand = False
@@ -652,6 +655,10 @@ while True:
     if key in (ord("g"), ord("G")):
         show_glow = not show_glow
         save_message = "Glow on" if show_glow else "Glow off"
+        save_message_until = time.time() + 1.0
+    if key in (ord("w"), ord("W")):
+        rainbow_mode = not rainbow_mode
+        save_message = "Rainbow on" if rainbow_mode else "Rainbow off"
         save_message_until = time.time() + 1.0
     if key in (ord("m"), ord("M")):
         if current_stroke:
