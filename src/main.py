@@ -555,8 +555,11 @@ while True:
             current_points.append(smooth_pt)
         if prev:
             thickness = int(brush)
-            draw_brush_segment(canvas, prev, smooth_pt, ink, thickness)
-            current_stroke.append((prev, smooth_pt, ink, thickness))
+            color = rainbow_color(rainbow_hue) if rainbow_mode else ink
+            draw_brush_segment(canvas, prev, smooth_pt, color, thickness)
+            current_stroke.append((prev, smooth_pt, color, thickness))
+            if rainbow_mode:
+                rainbow_hue = (rainbow_hue + RAINBOW_STEP) % 180
         prev = smooth_pt
         cursor = smooth_pt
         if len(current_points) >= SHAPE_MIN_POINTS:
@@ -614,13 +617,14 @@ while True:
         cv2.line(frame, left[4], left[8], (0, 255, 255), px(2), cv2.LINE_AA)
         mid = ((left[4][0] + left[8][0]) // 2, (left[4][1] + left[8][1]) // 2)
         preview_brush = effective_eraser_size * scale if eraser_active else (brush_candidate * scale if brush_candidate is not None else brush)
-        preview_color = (255, 255, 255) if eraser_active else ink
+        preview_color = (255, 255, 255) if eraser_active else (rainbow_color(rainbow_hue) if rainbow_mode else ink)
         cv2.circle(frame, mid, max(int(preview_brush / 2), 1), preview_color, cv2.FILLED)
         if brush_candidate is not None and not brush_candidate_confirmed:
             progress = min((time.time() - brush_candidate_since) / BRUSH_CONFIRM_SECS, 1)
             ring(frame, mid, progress)
     if cursor:
-        cv2.circle(frame, cursor, max(int(brush / 2), 1), ink, cv2.FILLED, cv2.LINE_AA)
+        cursor_color = rainbow_color(rainbow_hue) if rainbow_mode else ink
+        cv2.circle(frame, cursor, max(int(brush / 2), 1), cursor_color, cv2.FILLED, cv2.LINE_AA)
     if toggle:
         ring(frame, right[9], toggle)
     if 0 < clear < 1:
