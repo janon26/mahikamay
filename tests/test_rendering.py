@@ -14,6 +14,10 @@ class RenderingTests(unittest.TestCase):
         self.assertEqual(rainbow_color(0), rainbow_color(180))
         self.assertNotEqual(rainbow_color(0), rainbow_color(60))
 
+    def test_rainbow_sequence_changes_each_segment_colour(self):
+        colors = [rainbow_color(hue) for hue in (0, 3, 6)]
+        self.assertEqual(len(set(colors)), 3)
+
     def test_glow_changes_only_the_display_frame(self):
         frame = np.zeros((40, 40, 3), dtype=np.uint8)
         segments = [((20, 10), (20, 30), (0, 0, 255), 4)]
