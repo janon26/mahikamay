@@ -225,6 +225,7 @@ HELP = [
     "UNDO: u = remove the last stroke",
     "SAVE: s = transparent PNG",
     "GLOW: g = soft halo",
+    "RAINBOW: w = cycle brush colours",
     "RESTART: r = restart app",
     "BRUSH SIZE: left thumb + index pinch",
     "   (other 3 fingers folded)",
