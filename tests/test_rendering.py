@@ -6,10 +6,17 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from rendering import draw_glow, rainbow_color  # noqa: E402
+from rendering import background_frame, draw_glow, rainbow_color  # noqa: E402
 
 
 class RenderingTests(unittest.TestCase):
+    def test_background_modes(self):
+        camera = np.full((2, 3, 3), 40, dtype=np.uint8)
+        self.assertTrue(np.array_equal(background_frame(camera, "camera"), camera))
+        self.assertEqual(background_frame(camera, "dark").max(), 0)
+        self.assertEqual(background_frame(camera, "whiteboard").min(), 255)
+        self.assertEqual(camera.max(), 40)
+
     def test_rainbow_wraps_and_changes_hue(self):
         self.assertEqual(rainbow_color(0), rainbow_color(180))
         self.assertNotEqual(rainbow_color(0), rainbow_color(60))

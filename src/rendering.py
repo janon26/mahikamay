@@ -2,6 +2,15 @@ import cv2
 import numpy as np
 
 
+def background_frame(camera, mode):
+    """Return the selected display background without changing the camera frame."""
+    if mode == "dark":
+        return np.zeros_like(camera)
+    if mode == "whiteboard":
+        return np.full_like(camera, 255)
+    return camera.copy()
+
+
 def rainbow_color(hue):
     """Return an OpenCV BGR colour for a hue on OpenCV's 0..179 scale."""
     pixel = np.uint8([[[hue % 180, 255, 255]]])
