@@ -16,7 +16,7 @@ from config import (
     RESIZE_LOSS_GRACE_SECS, SETTINGS_FILE, SHAPE_HOLD_SECS, SHAPE_MIN_POINTS, SHAPE_MIN_SIZE,
     SMOOTHING_POINTS, TOGGLE_SECS, FPS_WINDOW_SECS, MIN_FPS, WINDOW,
     TUTORIAL_SECS, TOGGLE_FLASH_SECS,
-    GLOW_RADIUS, GLOW_ALPHA,
+    GLOW_RADIUS, GLOW_ALPHA, BACKGROUND_MODES,
     RAINBOW_STEP,
 )
 from gestures import (
@@ -25,7 +25,7 @@ from gestures import (
     pinch_ratio, pinch_size, valid_pinch_bounds,
 )
 from hand_tracker import HAND_LINES, HandTracker
-from rendering import draw_glow, rainbow_color
+from rendering import background_frame, draw_glow, next_background, rainbow_color
 
 since = {}  # when each gesture started being held
 
@@ -226,6 +226,7 @@ HELP = [
     "SAVE: s = transparent PNG",
     "GLOW: g = soft halo",
     "RAINBOW: w = cycle brush colours",
+    "BACKGROUND: b = camera / dark / whiteboard",
     "RESTART: r = restart app",
     "BRUSH SIZE: left thumb + index pinch",
     "   (other 3 fingers folded)",
@@ -356,6 +357,7 @@ show_fps = False
 show_glow = False
 rainbow_mode = False
 rainbow_hue = 0
+background_mode = BACKGROUND_MODES[0]
 frame_times = deque()
 mirror_mode = False
 wand = False
@@ -598,6 +600,7 @@ while True:
         tip_history.clear()
         prev = None
 
+    frame = background_frame(frame, background_mode)
     drawn = canvas.any(axis=2)
     frame[drawn] = canvas[drawn]
     if show_glow:
@@ -664,6 +667,10 @@ while True:
     if key in (ord("w"), ord("W")):
         rainbow_mode = not rainbow_mode
         save_message = "Rainbow on" if rainbow_mode else "Rainbow off"
+        save_message_until = time.time() + 1.0
+    if key in (ord("b"), ord("B")):
+        background_mode = next_background(background_mode, BACKGROUND_MODES)
+        save_message = f"Background: {background_mode}"
         save_message_until = time.time() + 1.0
     if key in (ord("m"), ord("M")):
         if current_stroke:

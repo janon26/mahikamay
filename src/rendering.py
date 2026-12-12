@@ -11,6 +11,11 @@ def background_frame(camera, mode):
     return camera.copy()
 
 
+def next_background(mode, modes):
+    """Cycle to the next background mode."""
+    return modes[(modes.index(mode) + 1) % len(modes)]
+
+
 def rainbow_color(hue):
     """Return an OpenCV BGR colour for a hue on OpenCV's 0..179 scale."""
     pixel = np.uint8([[[hue % 180, 255, 255]]])
