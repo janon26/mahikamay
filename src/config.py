@@ -37,5 +37,6 @@ TOGGLE_FLASH_SECS = 0.35
 GLOW_RADIUS = 18
 GLOW_ALPHA = 0.45
 RAINBOW_STEP = 3
+BACKGROUND_MODES = ("camera", "dark", "whiteboard")
 
 SETTINGS_FILE = Path(__file__).resolve().parent.parent / "settings.json"
