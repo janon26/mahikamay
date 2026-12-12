@@ -15,6 +15,7 @@ class RenderingTests(unittest.TestCase):
         self.assertTrue(np.array_equal(background_frame(camera, "camera"), camera))
         self.assertEqual(background_frame(camera, "dark").max(), 0)
         self.assertEqual(background_frame(camera, "whiteboard").min(), 255)
+        self.assertTrue(np.array_equal(background_frame(camera, "unknown"), camera))
         self.assertEqual(camera.max(), 40)
 
     def test_background_modes_cycle(self):
