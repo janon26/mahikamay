@@ -22,6 +22,7 @@ MahiKamay turns a webcam feed into a magical drawing canvas. MediaPipe tracks yo
 - Save drawings as transparent PNG files.
 - Toggle a soft glow halo with `g` without changing saved stroke data.
 - Cycle brush colours while drawing with `w`.
+- Cycle camera, dark, and whiteboard backgrounds with `b`.
 - Hide or show the hand-tracking skeleton.
 - Mirror the canvas with `m` for symmetrical drawing.
 - Remember brush size and selected colour between runs.
@@ -112,6 +113,7 @@ For brush and eraser sizing, hold the desired pinch position steady until the co
 | `s` | Save a transparent PNG to `drawings/` |
 | `g` | Show / hide the glow halo |
 | `w` | Show / hide rainbow brush mode |
+| `b` | Cycle camera / dark / whiteboard background |
 | `u` | Undo the latest action |
 | `y` | Redo the latest undone action |
 | `f` | Show / hide the FPS counter |
@@ -133,6 +135,7 @@ Uncertain scribbles are left unchanged. Polished shapes remain undoable with `u`
 - Drawings are saved as transparent PNGs in `drawings/`.
 - Glow is a display-only effect; saved PNGs contain the original solid strokes.
 - Rainbow colours are stored per stroke segment, so undo, redo, mirroring, and saved PNGs preserve them.
+- Backgrounds are display-only; saved PNGs remain transparent ink.
 - Brush size and selected colour are stored locally in the ignored `settings.json` file.
 - Camera access and hand tracking remain local to your computer.
 
