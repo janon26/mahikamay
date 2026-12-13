@@ -1,0 +1,43 @@
+from pathlib import Path
+import time
+
+import cv2
+
+
+class SessionRecorder:
+    """Write display frames to an MP4 file while recording is enabled."""
+
+    def __init__(self, folder, size, fps=30):
+        self.folder = Path(folder)
+        self.size = tuple(size)
+        self.fps = fps
+        self.writer = None
+        self.path = None
+
+    @property
+    def active(self):
+        return self.writer is not None
+
+    def start(self):
+        self.folder.mkdir(exist_ok=True)
+        self.path = self.folder / f"session_{time.time_ns()}.mp4"
+        writer = cv2.VideoWriter(
+            str(self.path), cv2.VideoWriter_fourcc(*"mp4v"), self.fps, self.size
+        )
+        if not writer.isOpened():
+            writer.release()
+            self.path = None
+            raise OSError("OpenCV could not create the recording")
+        self.writer = writer
+        return self.path
+
+    def write(self, frame):
+        if self.writer is not None:
+            self.writer.write(frame)
+
+    def stop(self):
+        if self.writer is not None:
+            self.writer.release()
+            self.writer = None
+        path, self.path = self.path, None
+        return path
