@@ -38,5 +38,7 @@ GLOW_RADIUS = 18
 GLOW_ALPHA = 0.45
 RAINBOW_STEP = 3
 BACKGROUND_MODES = ("camera", "dark", "whiteboard")
+RECORDING_FPS = 30
+RECORDINGS_DIR = Path(__file__).resolve().parent.parent / "recordings"
 
 SETTINGS_FILE = Path(__file__).resolve().parent.parent / "settings.json"

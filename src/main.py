@@ -17,7 +17,7 @@ from config import (
     SMOOTHING_POINTS, TOGGLE_SECS, FPS_WINDOW_SECS, MIN_FPS, WINDOW,
     TUTORIAL_SECS, TOGGLE_FLASH_SECS,
     GLOW_RADIUS, GLOW_ALPHA, BACKGROUND_MODES,
-    RAINBOW_STEP,
+    RAINBOW_STEP, RECORDING_FPS, RECORDINGS_DIR,
 )
 from gestures import (
     eraser_pose, fingers_down, fist_pose, index_fully_extended,
@@ -26,6 +26,7 @@ from gestures import (
 )
 from hand_tracker import HAND_LINES, HandTracker
 from rendering import background_frame, draw_glow, next_background, rainbow_color
+from recorder import SessionRecorder
 
 since = {}  # when each gesture started being held
 
@@ -331,6 +332,7 @@ if not cap.isOpened():
 cap.set(cv2.CAP_PROP_FRAME_WIDTH, CAMERA_SIZE[0])
 cap.set(cv2.CAP_PROP_FRAME_HEIGHT, CAMERA_SIZE[1])
 width, height = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+recorder = SessionRecorder(RECORDINGS_DIR, (width, height), RECORDING_FPS)
 scale = width / 640
 settings = load_settings()
 tutorial_seen = settings["tutorial_seen"]
