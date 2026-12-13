@@ -28,7 +28,7 @@ MahiKamay turns a webcam feed into a magical drawing canvas. MediaPipe tracks yo
 - Remember brush size and selected colour between runs.
 - Show a first-run tutorial and a brief flash when the wand changes state.
 - Choose a camera with `--camera N` and get a readable error if it is unavailable.
-- Restart the application with `R` / `r`.
+- Record the session to an MP4 with `r` and restart with `R`.
 
 ## Demo
 
@@ -121,7 +121,8 @@ For brush and eraser sizing, hold the desired pinch position steady until the co
 | `[` / `]` | Decrease / increase eraser size |
 | `k` | Calibrate pinch range for brush and eraser sizing |
 | `h` | Hide / show the hand skeleton |
-| `r` | Restart the application |
+| `r` | Start / stop MP4 session recording |
+| `R` | Restart the application |
 | `q` | Quit |
 
 ## Shape polishing
@@ -133,6 +134,7 @@ Uncertain scribbles are left unchanged. Polished shapes remain undoable with `u`
 ## Saved files
 
 - Drawings are saved as transparent PNGs in `drawings/`.
+- Session recordings are saved as MP4 files in `recordings/`.
 - Glow is a display-only effect; saved PNGs contain the original solid strokes.
 - Rainbow colours are stored per stroke segment, so undo, redo, mirroring, and saved PNGs preserve them.
 - Backgrounds are display-only; saved PNGs remain transparent ink.
@@ -147,7 +149,7 @@ Uncertain scribbles are left unchanged. Polished shapes remain undoable with `u`
   of starting without a camera.
 - Use a well-lit background with your hand clearly visible.
 - If MediaPipe cannot be installed, use Python 3.11 or 3.12.
-- Press `r` to restart the camera and tracking loop.
+- Press `R` to restart the camera and tracking loop.
 - Press `q` to close the application.
 
 ## Project layout
