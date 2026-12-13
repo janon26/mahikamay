@@ -37,7 +37,7 @@ Status notes: `[Done]` means implemented and reviewed, `[Deferred]` means moved 
 | Thu 10 Dec | [Done] Add glow brush mode with `g`, using a soft halo without changing stored stroke data | [Done] Test glow mode with drawing, erasing, undo, shape polishing, and transparent PNG saving |
 | Fri 11 Dec | [Done] Add rainbow brush mode with `w`, cycling colour while drawing | [Done] Test rainbow strokes, undo/redo, shape polishing, mirror mode, and colour-selection interactions |
 | Sat 12 Dec | [Done] Add background modes with `b`: live camera, dark canvas, and whiteboard | [Done] Test switching backgrounds while drawing and confirm saved transparent PNGs remain correct |
-| Sun 13 Dec | Add MP4 session recording with `r`, including camera frames and drawing overlay | Test start/stop recording, restart behavior, unavailable-camera handling, and output file creation |
+| Sun 13 Dec | [Done] Add MP4 session recording with `r`, including camera frames and drawing overlay | [Done] Test start/stop recording, restart behavior, unavailable-camera handling, and output file creation |
 | Mon 14 Dec | Integrate all six deferred features and resolve keyboard/gesture conflicts | Run a complete feature interaction test across drawing, erasing, resizing, colours, shapes, undo/redo, mirror, backgrounds, glow, rainbow, and recording |
 | Tue 15 Dec | Fix the three most important issues found during integration testing | Perform a second targeted test pass and document any known limitations |
 | Wed 16 Dec | Performance and reliability pass: confirm FPS, camera switching, restart behavior, and memory stability | Test a longer 10–15 minute session and verify recordings, saved drawings, and settings persistence |
