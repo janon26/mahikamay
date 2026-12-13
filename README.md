@@ -28,7 +28,7 @@ MahiKamay turns a webcam feed into a magical drawing canvas. MediaPipe tracks yo
 - Remember brush size and selected colour between runs.
 - Show a first-run tutorial and a brief flash when the wand changes state.
 - Choose a camera with `--camera N` and get a readable error if it is unavailable.
-- Record the session to an MP4 with `r` and restart with `R`.
+- Record the camera view and drawing overlay to an MP4 with `r`, and restart with `R`.
 
 ## Demo
 
@@ -135,6 +135,7 @@ Uncertain scribbles are left unchanged. Polished shapes remain undoable with `u`
 
 - Drawings are saved as transparent PNGs in `drawings/`.
 - Session recordings are saved as MP4 files in `recordings/`.
+- A failed recording start leaves no empty MP4 file behind.
 - Glow is a display-only effect; saved PNGs contain the original solid strokes.
 - Rainbow colours are stored per stroke segment, so undo, redo, mirroring, and saved PNGs preserve them.
 - Backgrounds are display-only; saved PNGs remain transparent ink.
