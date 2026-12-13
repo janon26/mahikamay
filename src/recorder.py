@@ -19,7 +19,9 @@ class SessionRecorder:
         return self.writer is not None
 
     def start(self):
-        self.folder.mkdir(exist_ok=True)
+        if self.active:
+            return self.path
+        self.folder.mkdir(parents=True, exist_ok=True)
         self.path = self.folder / f"session_{time.time_ns()}.mp4"
         writer = cv2.VideoWriter(
             str(self.path), cv2.VideoWriter_fourcc(*"mp4v"), self.fps, self.size
