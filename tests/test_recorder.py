@@ -30,6 +30,7 @@ class RecorderTests(unittest.TestCase):
         writer.write.assert_called_once_with("frame")
         writer.release.assert_called_once()
         self.assertTrue(str(path).endswith(".mp4"))
+        video_writer.assert_called_once()
 
     @patch("recorder.cv2.VideoWriter")
     def test_write_ignores_missing_frames(self, video_writer):

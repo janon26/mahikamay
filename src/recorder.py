@@ -3,6 +3,8 @@ import time
 
 import cv2
 
+from config import RECORDING_CODEC
+
 
 class SessionRecorder:
     """Write display frames to an MP4 file while recording is enabled."""
@@ -25,7 +27,7 @@ class SessionRecorder:
         self.path = self.folder / f"session_{time.time_ns()}.mp4"
         try:
             writer = cv2.VideoWriter(
-                str(self.path), cv2.VideoWriter_fourcc(*"mp4v"), self.fps, self.size
+                str(self.path), cv2.VideoWriter_fourcc(*RECORDING_CODEC), self.fps, self.size
             )
         except Exception:
             self.path.unlink(missing_ok=True)
