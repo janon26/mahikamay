@@ -27,11 +27,22 @@ class RecorderTests(unittest.TestCase):
         self.assertTrue(str(path).endswith(".mp4"))
 
     @patch("recorder.cv2.VideoWriter")
+    def test_write_ignores_missing_frames(self, video_writer):
+        video_writer.return_value.isOpened.return_value = True
+        with tempfile.TemporaryDirectory() as folder:
+            recorder = SessionRecorder(folder, (640, 480))
+            recorder.start()
+            recorder.write(None)
+        video_writer.return_value.write.assert_not_called()
+
+    @patch("recorder.cv2.VideoWriter")
     def test_start_rejects_unavailable_writer(self, video_writer):
         video_writer.return_value.isOpened.return_value = False
         with tempfile.TemporaryDirectory() as folder:
+            recorder = SessionRecorder(folder, (640, 480))
             with self.assertRaises(OSError):
-                SessionRecorder(folder, (640, 480)).start()
+                recorder.start()
+            self.assertEqual(list(Path(folder).iterdir()), [])
 
     @patch("recorder.cv2.VideoWriter")
     def test_start_does_not_replace_an_active_recording(self, video_writer):
