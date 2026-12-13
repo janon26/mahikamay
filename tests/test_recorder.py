@@ -42,6 +42,17 @@ class RecorderTests(unittest.TestCase):
             self.assertEqual(recorder.start(), first)
         video_writer.assert_called_once()
 
+    @patch("recorder.cv2.VideoWriter")
+    def test_output_folder_is_created_and_stop_is_safe_twice(self, video_writer):
+        video_writer.return_value.isOpened.return_value = True
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder) / "nested" / "recordings"
+            recorder = SessionRecorder(output, (640, 480))
+            recorder.start()
+            recorder.stop()
+            self.assertIsNone(recorder.stop())
+            self.assertTrue(output.is_dir())
+
 
 if __name__ == "__main__":
     unittest.main()
