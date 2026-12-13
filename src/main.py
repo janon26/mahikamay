@@ -651,13 +651,25 @@ while True:
     draw_toggle_flash(frame, toggle_flash_until, toggle_flash_color)
     draw_tutorial(frame, tutorial_until)
     draw_help(frame)
+    recorder.write(frame)
     cv2.imshow(WINDOW, frame)
     key = cv2.waitKey(1) & 0xFF
     if key == ord("q"):
         break
-    if key in (ord("r"), ord("R")):
+    if key == ord("R"):
         restart_requested = True
         break
+    if key == ord("r"):
+        try:
+            if recorder.active:
+                path = recorder.stop()
+                save_message = f"Recording saved: {path.name}"
+            else:
+                recorder.start()
+                save_message = "Recording on"
+        except OSError:
+            save_message = "Recording failed"
+        save_message_until = time.time() + 1.5
     if key in (ord("h"), ord("H")):
         show_skeleton = not show_skeleton
     if key in (ord("f"), ord("F")):
@@ -746,6 +758,7 @@ while True:
         tip_history.clear()
 
 save_settings(brush_size, selected_color, True, pinch_min, pinch_max)
+recorder.stop()
 cap.release()
 cv2.destroyAllWindows()
 if restart_requested:
