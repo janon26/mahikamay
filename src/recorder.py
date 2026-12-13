@@ -9,8 +9,8 @@ class SessionRecorder:
 
     def __init__(self, folder, size, fps=30):
         self.folder = Path(folder)
-        self.size = tuple(size)
-        self.fps = fps
+        self.size = tuple(map(int, size))
+        self.fps = float(fps)
         self.writer = None
         self.path = None
 
@@ -23,9 +23,14 @@ class SessionRecorder:
             return self.path
         self.folder.mkdir(parents=True, exist_ok=True)
         self.path = self.folder / f"session_{time.time_ns()}.mp4"
-        writer = cv2.VideoWriter(
-            str(self.path), cv2.VideoWriter_fourcc(*"mp4v"), self.fps, self.size
-        )
+        try:
+            writer = cv2.VideoWriter(
+                str(self.path), cv2.VideoWriter_fourcc(*"mp4v"), self.fps, self.size
+            )
+        except Exception:
+            self.path.unlink(missing_ok=True)
+            self.path = None
+            raise
         if not writer.isOpened():
             writer.release()
             self.path.unlink(missing_ok=True)
