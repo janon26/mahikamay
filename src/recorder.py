@@ -28,13 +28,14 @@ class SessionRecorder:
         )
         if not writer.isOpened():
             writer.release()
+            self.path.unlink(missing_ok=True)
             self.path = None
             raise OSError("OpenCV could not create the recording")
         self.writer = writer
         return self.path
 
     def write(self, frame):
-        if self.writer is not None:
+        if self.writer is not None and frame is not None:
             self.writer.write(frame)
 
     def stop(self):
