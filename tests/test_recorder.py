@@ -10,6 +10,11 @@ from recorder import SessionRecorder  # noqa: E402
 
 
 class RecorderTests(unittest.TestCase):
+    def test_settings_are_normalized(self):
+        recorder = SessionRecorder("recordings", (640.9, 480.1), 29)
+        self.assertEqual(recorder.size, (640, 480))
+        self.assertEqual(recorder.fps, 29.0)
+
     @patch("recorder.cv2.VideoWriter")
     def test_start_write_and_stop(self, video_writer):
         writer = video_writer.return_value
