@@ -45,7 +45,7 @@ class SessionRecorder:
 
     def stop(self):
         if self.writer is not None:
-            self.writer.release()
-            self.writer = None
+            writer, self.writer = self.writer, None
+            writer.release()
         path, self.path = self.path, None
         return path

@@ -69,6 +69,20 @@ class RecorderTests(unittest.TestCase):
             self.assertIsNone(recorder.stop())
             self.assertTrue(output.is_dir())
 
+    @patch("recorder.cv2.VideoWriter")
+    def test_stop_clears_active_state_before_release(self, video_writer):
+        writer = video_writer.return_value
+        writer.isOpened.return_value = True
+        def fail_release():
+            self.assertFalse(recorder.active)
+            raise RuntimeError("release failed")
+        writer.release.side_effect = fail_release
+        with tempfile.TemporaryDirectory() as folder:
+            recorder = SessionRecorder(folder, (640, 480))
+            recorder.start()
+            with self.assertRaises(RuntimeError):
+                recorder.stop()
+
 
 if __name__ == "__main__":
     unittest.main()
