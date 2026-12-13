@@ -332,7 +332,8 @@ if not cap.isOpened():
     sys.exit(1)
 cap.set(cv2.CAP_PROP_FRAME_WIDTH, CAMERA_SIZE[0])
 cap.set(cv2.CAP_PROP_FRAME_HEIGHT, CAMERA_SIZE[1])
-width, height = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)) or CAMERA_SIZE[0]
+height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT)) or CAMERA_SIZE[1]
 recorder = SessionRecorder(RECORDINGS_DIR, (width, height), RECORDING_FPS)
 scale = width / 640
 settings = load_settings()
