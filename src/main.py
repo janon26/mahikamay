@@ -89,7 +89,7 @@ def load_settings():
             "pinch_min": pinch_min,
             "pinch_max": pinch_max,
         }
-    except (OSError, ValueError, TypeError, json.JSONDecodeError):
+    except (OSError, AttributeError, ValueError, TypeError, json.JSONDecodeError):
         return defaults
 
 
