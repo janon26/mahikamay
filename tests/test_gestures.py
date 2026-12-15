@@ -180,6 +180,9 @@ class GestureTests(unittest.TestCase):
         self.assertEqual(pinch_size(0.9, 0.2, 0.8, 8, 40), 40)
         self.assertAlmostEqual(pinch_size(0.5, 0.2, 0.8, 8, 40), 24)
 
+    def test_invalid_pinch_range_uses_minimum_size(self):
+        self.assertEqual(pinch_size(0.5, 0.8, 0.2, 8, 40), 8)
+
 
 if __name__ == "__main__":
     unittest.main()
