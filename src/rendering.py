@@ -13,7 +13,11 @@ def background_frame(camera, mode):
 
 def next_background(mode, modes):
     """Cycle to the next background mode."""
-    return modes[(modes.index(mode) + 1) % len(modes)]
+    try:
+        index = modes.index(mode)
+    except ValueError:
+        index = -1
+    return modes[(index + 1) % len(modes)]
 
 
 def rainbow_color(hue):
