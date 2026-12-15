@@ -402,6 +402,7 @@ while True:
         frame_times.popleft()
     ok, frame = cap.read()
     if not ok:
+        print("Camera frame could not be read; stopping the session.")
         break
     frame = cv2.flip(frame, 1)
     if canvas is None:
