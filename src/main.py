@@ -46,18 +46,22 @@ def px(n):
     return max(round(n * scale), 1)
 
 
-def mirror_point(point):
-    return (width - 1 - point[0], point[1]) if mirror_mode else point
+def mirror_point(point, enabled=None):
+    enabled = mirror_mode if enabled is None else enabled
+    return (width - 1 - point[0], point[1]) if enabled else point
 
 
 def mirror_actions(actions):
     mirrored = []
     for action in actions:
         if action[0] == "stroke":
-            segments = [(mirror_point(start), mirror_point(end), color, thickness) for start, end, color, thickness in action[1]]
+            segments = [
+                (mirror_point(start, True), mirror_point(end, True), color, thickness)
+                for start, end, color, thickness in action[1]
+            ]
             mirrored.append(("stroke", segments))
         else:
-            segments = [(mirror_point(center), radius) for center, radius in action[1]]
+            segments = [(mirror_point(center, True), radius) for center, radius in action[1]]
             mirrored.append(("erase", segments))
     return mirrored
 
