@@ -27,6 +27,7 @@ from hand_tracker import HAND_LINES, HandTracker
 from rendering import background_frame, draw_glow, next_background, rainbow_color
 from recorder import SessionRecorder
 from preferences import load_settings, save_settings
+from camera import open_camera
 
 since = {}  # when each gesture started being held
 
@@ -281,18 +282,15 @@ def draw_toggle_flash(frame, until, color):
 
 
 args = parse_args()
-cap = cv2.VideoCapture(args.camera)
-if not cap.isOpened():
+try:
+    cap, width, height = open_camera(args.camera, CAMERA_SIZE)
+except OSError:
     print(
         f"Could not open camera {args.camera}. "
         "Check that it is connected and not being used by another app, "
         "or try a different camera number with --camera N."
     )
     sys.exit(1)
-cap.set(cv2.CAP_PROP_FRAME_WIDTH, CAMERA_SIZE[0])
-cap.set(cv2.CAP_PROP_FRAME_HEIGHT, CAMERA_SIZE[1])
-width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)) or CAMERA_SIZE[0]
-height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT)) or CAMERA_SIZE[1]
 recorder = SessionRecorder(RECORDINGS_DIR, (width, height), RECORDING_FPS)
 scale = width / 640
 settings = load_settings()
