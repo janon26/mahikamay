@@ -40,7 +40,7 @@ Status notes: `[Done]` means implemented and reviewed, `[Deferred]` means moved 
 | Sun 13 Dec | [Done] Add MP4 session recording with `r`, including camera frames and drawing overlay | [Done] Test start/stop recording, restart behavior, unavailable-camera handling, and output file creation |
 | Mon 14 Dec | Integrate all six deferred features and resolve keyboard/gesture conflicts | Run a complete feature interaction test across drawing, erasing, resizing, colours, shapes, undo/redo, mirror, backgrounds, glow, rainbow, and recording |
 | Tue 15 Dec | Fix the three most important issues found during integration testing | Perform a second targeted test pass and document any known limitations |
-| Wed 16 Dec | Performance and reliability pass: confirm FPS, camera switching, restart behavior, and memory stability | Test a longer 10–15 minute session and verify recordings, saved drawings, and settings persistence |
+| Wed 16 Dec | [Done] Performance and reliability pass: confirm FPS, camera switching, restart behavior, and memory stability | [Done] Test a longer 10–15 minute session and verify recordings, saved drawings, and settings persistence |
 | Thu 17 Dec | Release-candidate cleanup: remove dead code, format files, update README, and check controls | Run the full regression checklist and prepare the `v0.2` tag |
 | Fri 18 Dec | Final manual run-through of every gesture and keyboard control | If all checks pass, tag `v0.2`, push the final release, and write the next-steps list |
 
