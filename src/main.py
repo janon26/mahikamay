@@ -1,6 +1,5 @@
 import argparse
 import math
-import json
 import os
 import sys
 import time
@@ -27,6 +26,7 @@ from gestures import (
 from hand_tracker import HAND_LINES, HandTracker
 from rendering import background_frame, draw_glow, next_background, rainbow_color
 from recorder import SessionRecorder
+from preferences import load_settings, save_settings
 
 since = {}  # when each gesture started being held
 
@@ -64,51 +64,6 @@ def mirror_actions(actions):
             segments = [(mirror_point(center, True), radius) for center, radius in action[1]]
             mirrored.append(("erase", segments))
     return mirrored
-
-
-def load_settings():
-    """Load saved brush preferences, falling back to the defaults if needed."""
-    defaults = {
-        "brush_size": 8.0, "color_index": 5, "tutorial_seen": False,
-        "pinch_min": PINCH_DEFAULT_MIN, "pinch_max": PINCH_DEFAULT_MAX,
-    }
-    try:
-        with SETTINGS_FILE.open(encoding="utf-8") as file:
-            saved = json.load(file)
-        brush_size = float(saved.get("brush_size", defaults["brush_size"]))
-        color_index = int(saved.get("color_index", defaults["color_index"]))
-        tutorial_seen = bool(saved.get("tutorial_seen", defaults["tutorial_seen"]))
-        pinch_min = float(saved.get("pinch_min", defaults["pinch_min"]))
-        pinch_max = float(saved.get("pinch_max", defaults["pinch_max"]))
-        if pinch_max - pinch_min < PINCH_MIN_SPAN:
-            pinch_min, pinch_max = defaults["pinch_min"], defaults["pinch_max"]
-        return {
-            "brush_size": min(max(brush_size, MIN_BRUSH), MAX_BRUSH),
-            "color_index": min(max(color_index, 0), len(COLORS) - 1),
-            "tutorial_seen": tutorial_seen,
-            "pinch_min": pinch_min,
-            "pinch_max": pinch_max,
-        }
-    except (OSError, AttributeError, ValueError, TypeError, json.JSONDecodeError):
-        return defaults
-
-
-def save_settings(brush_size, color_index, tutorial_seen=True,
-                  pinch_min=PINCH_DEFAULT_MIN, pinch_max=PINCH_DEFAULT_MAX):
-    """Save preferences without putting machine-specific state into Git."""
-    try:
-        with SETTINGS_FILE.open("w", encoding="utf-8") as file:
-            json.dump(
-                {"brush_size": round(brush_size, 2), "color_index": color_index,
-                 "tutorial_seen": tutorial_seen, "pinch_min": round(pinch_min, 4),
-                 "pinch_max": round(pinch_max, 4)},
-                file,
-                indent=2,
-            )
-            file.write("\n")
-    except OSError:
-        # A read-only directory should not stop the drawing app from running.
-        pass
 
 
 def draw_brush_segment(canvas, start, end, color, thickness):
