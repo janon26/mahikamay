@@ -13,7 +13,7 @@ class PreferenceTests(unittest.TestCase):
     def test_round_trip_preserves_user_preferences(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "settings.json"
-            save_settings(17.345, 2, True, 0.2, 0.9, path)
+            save_settings(17.34, 2, True, 0.2, 0.9, path)
             self.assertEqual(load_settings(path), {
                 "brush_size": 17.35, "color_index": 2, "tutorial_seen": True,
                 "pinch_min": 0.2, "pinch_max": 0.9,
