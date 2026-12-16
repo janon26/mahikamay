@@ -15,7 +15,7 @@ class PreferenceTests(unittest.TestCase):
             path = Path(folder) / "settings.json"
             save_settings(17.34, 2, True, 0.2, 0.9, path)
             self.assertEqual(load_settings(path), {
-                "brush_size": 17.35, "color_index": 2, "tutorial_seen": True,
+                "brush_size": 17.34, "color_index": 2, "tutorial_seen": True,
                 "pinch_min": 0.2, "pinch_max": 0.9,
             })
             self.assertFalse(path.with_suffix(".json.tmp").exists())
