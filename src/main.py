@@ -92,6 +92,19 @@ def add_action(action):
     redo_actions.clear()
 
 
+def clear_drawing():
+    """Clear the canvas and all in-progress undoable work."""
+    global current_stroke, current_erase, current_points
+    global shape_hold_since, shape_locked, shape_anchor
+    canvas[:] = 0
+    strokes.clear()
+    redo_actions.clear()
+    current_stroke = current_erase = None
+    current_points = []
+    shape_hold_since = shape_anchor = None
+    shape_locked = False
+
+
 def stroke_segments(points, color, thickness):
     """Convert a closed point path into the segment format used by undo."""
     return [
@@ -477,15 +490,7 @@ while True:
     clear = hold("clear", wand and both_palms, CLEAR_SECS)
 
     if clear == 1:
-        canvas[:] = 0
-        strokes.clear()
-        redo_actions.clear()
-        current_stroke = None
-        current_erase = None
-        current_points = []
-        shape_hold_since = None
-        shape_locked = False
-        shape_anchor = None
+        clear_drawing()
     eraser = None
     if wand and eraser_active:  # point between the two fingertips
         eraser = mirror_point(((right[8][0] + right[12][0]) // 2, (right[8][1] + right[12][1]) // 2))
@@ -675,15 +680,7 @@ while True:
     if key in (ord("t"), ord("T")):
         tutorial_until = time.time() + TUTORIAL_SECS
     if key in (ord(" "), ord("c"), ord("C")):
-        canvas[:] = 0
-        strokes.clear()
-        redo_actions.clear()
-        current_stroke = None
-        current_erase = None
-        current_points = []
-        shape_hold_since = None
-        shape_locked = False
-        shape_anchor = None
+        clear_drawing()
     if key == ord("s"):
         try:
             save_drawing(canvas)
