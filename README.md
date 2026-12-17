@@ -164,3 +164,15 @@ src/
 ```
 
 See [PLAN.md](PLAN.md) for the technical direction and [TIMELINE.md](TIMELINE.md) for the development roadmap.
+
+## Release-candidate check
+
+Run the automated checks from the project virtual environment:
+
+```powershell
+.venv\Scripts\python.exe -m unittest discover -s tests -q
+```
+
+For a manual pass, verify drawing, erasing, brush and eraser sizing, colour
+selection, shape polishing, undo/redo, mirror mode, all three backgrounds,
+glow, rainbow mode, recording, saving, restart, and every keyboard control.
