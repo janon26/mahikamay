@@ -121,6 +121,7 @@ For brush and eraser sizing, hold the desired pinch position steady until the co
 | `[` / `]` | Decrease / increase eraser size |
 | `k` | Calibrate pinch range for brush and eraser sizing |
 | `h` | Hide / show the hand skeleton |
+| `t` | Show the tutorial again |
 | `r` | Start / stop MP4 session recording |
 | `R` | Restart the application |
 | `q` | Quit |
