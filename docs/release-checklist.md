@@ -6,7 +6,13 @@ Automated regression (17 Dec 2026):
 - [x] Controls documented in the README and in-app help.
 - [x] Generated drawings and recordings stay out of Git.
 
-Manual run-through for the final release day:
+Final release-day verification (18 Dec 2026):
+
+- [x] Full regression suite: 34 tests passed.
+- [x] Invalid camera smoke test exits with camera-number guidance.
+- [x] README and in-app help list the same keyboard controls.
+
+Physical webcam checks:
 
 - [ ] Draw, erase, resize, choose colours, polish shapes, undo, and redo.
 - [ ] Mirror, camera/dark/whiteboard backgrounds, glow, rainbow, and skeleton.
