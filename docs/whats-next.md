@@ -12,4 +12,13 @@ Known limitations:
 - Hand roles can fall back to screen side when tracking loses a hand briefly.
 - Shape polishing only applies to one continuous, confidently closed stroke.
 
-Before release, run the full gesture checklist and a longer recording session.
+Release-day status:
+
+- Automated regression and camera-startup checks pass.
+- The physical webcam checklist remains the final local operator step.
+
+Next steps after `v0.2`:
+
+1. Capture a short demo GIF from a real webcam session.
+2. Improve camera-disconnect recovery without restarting the process.
+3. Keep the control surface stable while collecting user feedback.
