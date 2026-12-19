@@ -24,7 +24,7 @@ class SessionRecorder:
         if self.active:
             return self.path
         self.folder.mkdir(parents=True, exist_ok=True)
-        self.path = self.folder / f"session_{time.time_ns()}.mp4"
+        self.path = self._next_path()
         try:
             writer = cv2.VideoWriter(
                 str(self.path), cv2.VideoWriter_fourcc(*RECORDING_CODEC), self.fps, self.size
@@ -40,6 +40,15 @@ class SessionRecorder:
             raise OSError("OpenCV could not create the recording")
         self.writer = writer
         return self.path
+
+    def _next_path(self):
+        stem = self.folder / f"session_{time.time_ns()}"
+        path = stem.with_suffix(".mp4")
+        suffix = 1
+        while path.exists():
+            path = stem.with_name(f"{stem.name}_{suffix}").with_suffix(".mp4")
+            suffix += 1
+        return path
 
     def write(self, frame):
         if self.writer is not None and frame is not None:
