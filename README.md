@@ -135,7 +135,7 @@ Uncertain scribbles are left unchanged. Polished shapes remain undoable with `u`
 ## Saved files
 
 - Drawings are saved as transparent PNGs in `drawings/`.
-- Session recordings are saved as MP4 files in `recordings/`.
+- Session recordings are saved as uniquely named MP4 files in `recordings/`; stopping a recording shows the full saved path.
 - A failed recording start leaves no empty MP4 file behind.
 - Glow is a display-only effect; saved PNGs contain the original solid strokes.
 - Rainbow colours are stored per stroke segment, so undo, redo, mirroring, and saved PNGs preserve them.
