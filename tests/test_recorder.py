@@ -59,6 +59,17 @@ class RecorderTests(unittest.TestCase):
             self.assertEqual(recorder.start(), first)
         video_writer.assert_called_once()
 
+    @patch("recorder.time.time_ns", return_value=123)
+    @patch("recorder.cv2.VideoWriter")
+    def test_start_chooses_an_unused_filename(self, video_writer, _time_ns):
+        video_writer.return_value.isOpened.return_value = True
+        with tempfile.TemporaryDirectory() as folder:
+            Path(folder, "session_123.mp4").touch()
+            recorder = SessionRecorder(folder, (640, 480))
+            path = recorder.start()
+
+        self.assertEqual(path.name, "session_123_1.mp4")
+
     @patch("recorder.cv2.VideoWriter")
     def test_output_folder_is_created_and_stop_is_safe_twice(self, video_writer):
         video_writer.return_value.isOpened.return_value = True
