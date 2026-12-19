@@ -631,7 +631,7 @@ while True:
         try:
             if recorder.active:
                 path = recorder.stop()
-                save_message = f"Recording saved: {path.name}"
+                save_message = f"Recording saved to: {path}"
             else:
                 recorder.start()
                 save_message = "Recording on"
