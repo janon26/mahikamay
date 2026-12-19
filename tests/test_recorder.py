@@ -70,6 +70,17 @@ class RecorderTests(unittest.TestCase):
 
         self.assertEqual(path.name, "session_123_1.mp4")
 
+    @patch("recorder.time.time_ns", return_value=123)
+    @patch("recorder.cv2.VideoWriter")
+    def test_start_skips_multiple_occupied_names(self, video_writer, _time_ns):
+        video_writer.return_value.isOpened.return_value = True
+        with tempfile.TemporaryDirectory() as folder:
+            for name in ("session_123.mp4", "session_123_1.mp4"):
+                Path(folder, name).touch()
+            path = SessionRecorder(folder, (640, 480)).start()
+
+        self.assertEqual(path.name, "session_123_2.mp4")
+
     @patch("recorder.cv2.VideoWriter")
     def test_output_folder_is_created_and_stop_is_safe_twice(self, video_writer):
         video_writer.return_value.isOpened.return_value = True
