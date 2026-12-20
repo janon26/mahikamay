@@ -17,6 +17,7 @@ from config import (
     TUTORIAL_SECS, TOGGLE_FLASH_SECS,
     GLOW_RADIUS, GLOW_ALPHA, BACKGROUND_MODES,
     RAINBOW_STEP, RECORDING_FPS, RECORDINGS_DIR,
+    CAMERA_RETRY_DELAY_SECS,
 )
 from gestures import (
     eraser_pose, fingers_down, fist_pose, index_fully_extended,
@@ -386,6 +387,7 @@ while True:
             last_mode = "off"
             save_message = "Camera reconnected"
             save_message_until = time.time() + 1.5
+            time.sleep(CAMERA_RETRY_DELAY_SECS)
             continue
         except OSError:
             print("Camera disconnected; retrying...")

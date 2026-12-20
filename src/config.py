@@ -6,6 +6,7 @@ from pathlib import Path
 WINDOW = "🪄 MahiKamay"
 CAMERA_SIZE = (1280, 720)
 CAMERA_INDEX = 0
+CAMERA_RETRY_DELAY_SECS = 0.2
 
 # BGR: red, orange, yellow, green, blue, violet.
 COLORS = [
