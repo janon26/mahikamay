@@ -151,7 +151,9 @@ Uncertain scribbles are left unchanged. Polished shapes remain undoable with `u`
   of starting without a camera.
 - Use a well-lit background with your hand clearly visible.
 - If MediaPipe cannot be installed, use Python 3.11 or 3.12.
-- Press `R` to restart the camera and tracking loop.
+- If the camera disconnects, MahiKamay retries it automatically and keeps the
+  drawing when it reconnects; press `R` to restart the camera and tracking loop
+  manually if needed.
 - Press `q` to close the application.
 
 ## Project layout
