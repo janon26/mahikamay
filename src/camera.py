@@ -11,3 +11,9 @@ def open_camera(index, size):
     width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)) or size[0]
     height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT)) or size[1]
     return cap, width, height
+
+
+def reconnect_camera(cap, index, size):
+    """Release a lost capture and open the requested camera again."""
+    cap.release()
+    return open_camera(index, size)
