@@ -27,7 +27,7 @@ from hand_tracker import HAND_LINES, HandTracker
 from rendering import background_frame, draw_glow, next_background, rainbow_color
 from recorder import SessionRecorder
 from preferences import load_settings, save_settings
-from camera import open_camera
+from camera import open_camera, reconnect_camera
 
 since = {}  # when each gesture started being held
 
@@ -369,8 +369,26 @@ while True:
         frame_times.popleft()
     ok, frame = cap.read()
     if not ok:
-        print("Camera frame could not be read; stopping the session.")
-        break
+        try:
+            old_size = (width, height)
+            cap, width, height = reconnect_camera(cap, args.camera, CAMERA_SIZE)
+            if canvas is not None and old_size != (width, height):
+                canvas = np.zeros((height, width, 3), dtype=np.uint8)
+            tip_history.clear()
+            prev = None
+            current_stroke = current_erase = None
+            current_points = []
+            shape_hold_since = shape_anchor = None
+            shape_locked = False
+            last_mode = "off"
+            save_message = "Camera reconnected"
+            save_message_until = time.time() + 1.5
+            continue
+        except OSError:
+            print("Camera disconnected; retrying...")
+            if cv2.waitKey(200) & 0xFF == ord("q"):
+                break
+            continue
     frame = cv2.flip(frame, 1)
     if canvas is None:
         canvas = np.zeros_like(frame)
