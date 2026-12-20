@@ -374,6 +374,9 @@ while True:
             cap, width, height = reconnect_camera(cap, args.camera, CAMERA_SIZE)
             if canvas is not None and old_size != (width, height):
                 canvas = np.zeros((height, width, 3), dtype=np.uint8)
+                scale = width / 640
+                if recorder.active:
+                    recorder.stop()
             tip_history.clear()
             prev = None
             current_stroke = current_erase = None
