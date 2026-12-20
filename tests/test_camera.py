@@ -28,6 +28,17 @@ class CameraTests(unittest.TestCase):
             open_camera(4, (640, 480))
         cap.release.assert_called_once()
 
+    @patch("camera.open_camera")
+    def test_reconnect_releases_old_capture(self, open_camera):
+        from camera import reconnect_camera
+
+        old_cap = unittest.mock.Mock()
+        new_cap = unittest.mock.Mock()
+        open_camera.return_value = (new_cap, 640, 480)
+        self.assertEqual(reconnect_camera(old_cap, 0, (640, 480)), (new_cap, 640, 480))
+        old_cap.release.assert_called_once()
+        open_camera.assert_called_once_with(0, (640, 480))
+
 
 if __name__ == "__main__":
     unittest.main()
