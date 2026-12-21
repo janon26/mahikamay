@@ -64,3 +64,20 @@ Before tagging `v0.2`, all six deferred features must be implemented or explicit
 
 ## If you fall behind
 Drop, in this order: the glow brush, the rainbow brush, recording, the tutorial overlay. Never drop the tests (30 Nov) or the final run-through (18 Dec).
+
+## Post-release follow-up (19 to 30 Dec)
+
+| Date | Task |
+|---|---|
+| Sat 19 Dec | Prevent recording filename collisions and show the saved path clearly |
+| Sun 20 Dec | Improve camera-disconnect recovery without restarting |
+| Mon 21 Dec | [Done] Add tests for camera reconnect and failed camera startup |
+| Tue 22 Dec | Capture a short demo GIF from a real webcam session |
+| Wed 23 Dec | Add a small session summary: strokes, recording status, and current background |
+| Thu 24 Dec | Add configurable output folders for drawings and recordings |
+| Fri 25 Dec | Test and reduce memory growth during long sessions |
+| Sat 26 Dec | Add an export option for a flattened, non-transparent PNG |
+| Sun 27 Dec | Improve shape-polishing feedback with a visible hold-progress indicator |
+| Mon 28 Dec | Add a reset-preferences option or `--reset-settings` flag |
+| Tue 29 Dec | Run a usability pass with a first-time user |
+| Wed 30 Dec | Update the README with the demo GIF, limitations, and troubleshooting |
