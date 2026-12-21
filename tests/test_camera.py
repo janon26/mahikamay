@@ -24,7 +24,7 @@ class CameraTests(unittest.TestCase):
     def test_unavailable_camera_is_released(self, video_capture):
         cap = video_capture.return_value
         cap.isOpened.return_value = False
-        with self.assertRaises(OSError):
+        with self.assertRaisesRegex(OSError, "Could not open camera 4"):
             open_camera(4, (640, 480))
         cap.release.assert_called_once()
         cap.set.assert_not_called()
