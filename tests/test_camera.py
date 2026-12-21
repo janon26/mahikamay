@@ -28,6 +28,7 @@ class CameraTests(unittest.TestCase):
             open_camera(4, (640, 480))
         cap.release.assert_called_once()
         cap.set.assert_not_called()
+        cap.get.assert_not_called()
 
     @patch("camera.open_camera")
     def test_reconnect_releases_old_capture(self, open_camera):
