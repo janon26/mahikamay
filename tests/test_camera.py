@@ -35,10 +35,13 @@ class CameraTests(unittest.TestCase):
 
         old_cap = unittest.mock.Mock()
         new_cap = unittest.mock.Mock()
-        open_camera.return_value = (new_cap, 640, 480)
+        events = []
+        old_cap.release.side_effect = lambda: events.append("release")
+        open_camera.side_effect = lambda *args: (events.append("open"), (new_cap, 640, 480))[1]
         self.assertEqual(reconnect_camera(old_cap, 0, (640, 480)), (new_cap, 640, 480))
         old_cap.release.assert_called_once()
         open_camera.assert_called_once_with(0, (640, 480))
+        self.assertEqual(events, ["release", "open"])
 
 
 if __name__ == "__main__":
