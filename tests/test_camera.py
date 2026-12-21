@@ -43,6 +43,16 @@ class CameraTests(unittest.TestCase):
         open_camera.assert_called_once_with(0, (640, 480))
         self.assertEqual(events, ["release", "open"])
 
+    @patch("camera.open_camera", side_effect=OSError("camera unavailable"))
+    def test_reconnect_reports_a_failed_retry(self, open_camera):
+        from camera import reconnect_camera
+
+        old_cap = unittest.mock.Mock()
+        with self.assertRaisesRegex(OSError, "camera unavailable"):
+            reconnect_camera(old_cap, 3, (640, 480))
+        old_cap.release.assert_called_once()
+        open_camera.assert_called_once_with(3, (640, 480))
+
 
 if __name__ == "__main__":
     unittest.main()
