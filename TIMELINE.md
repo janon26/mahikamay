@@ -43,6 +43,7 @@ Status notes: `[Done]` means implemented and reviewed, `[Deferred]` means moved 
 | Wed 16 Dec | [Done] Performance and reliability pass: confirm FPS, camera switching, restart behavior, and memory stability | [Done] Test a longer 10–15 minute session and verify recordings, saved drawings, and settings persistence |
 | Thu 17 Dec | [Done] Release-candidate cleanup: remove dead code, format files, update README, and check controls | [Done] Run the full regression checklist and prepare the `v0.2` tag |
 | Fri 18 Dec | [Done] Final automated/startup run-through of every documented control path; physical webcam pass remains local | [Done] Tag `v0.2`, push the final release, and write the next-steps list |
+| Tue 22 Dec | [Done] Harden settings, gesture sizing, and background cycling against bad input | [Done] Release camera setup failures cleanly and run the regression suite |
 
 ## Deferred backlog and acceptance criteria
 
