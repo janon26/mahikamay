@@ -76,7 +76,7 @@ def valid_pinch_bounds(low, high, minimum_span):
 
 def pinch_size(ratio, low, high, minimum, maximum):
     """Map a calibrated pinch ratio to a bounded brush or eraser size."""
-    if high <= low:
+    if ratio is None or high <= low:
         return minimum
     ratio = min(max(ratio, low), high)
     return minimum + (maximum - minimum) * (ratio - low) / (high - low)
