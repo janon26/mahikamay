@@ -23,6 +23,7 @@ class RenderingTests(unittest.TestCase):
         self.assertEqual(next_background("camera", modes), "dark")
         self.assertEqual(next_background("whiteboard", modes), "camera")
         self.assertEqual(next_background("unknown", modes), "camera")
+        self.assertEqual(next_background("camera", ()), "camera")
 
     def test_rainbow_wraps_and_changes_hue(self):
         self.assertEqual(rainbow_color(0), rainbow_color(180))

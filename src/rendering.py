@@ -13,6 +13,8 @@ def background_frame(camera, mode):
 
 def next_background(mode, modes):
     """Cycle to the next background mode."""
+    if not modes:
+        return mode
     try:
         index = modes.index(mode)
     except ValueError:
