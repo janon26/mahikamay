@@ -1,4 +1,5 @@
 import json
+import math
 
 from config import (
     COLORS, MAX_BRUSH, MIN_BRUSH, PINCH_DEFAULT_MAX, PINCH_DEFAULT_MIN,
@@ -18,10 +19,14 @@ def load_settings(path=SETTINGS_FILE):
             raise ValueError("settings must be an object")
         pinch_min = float(saved.get("pinch_min", defaults["pinch_min"]))
         pinch_max = float(saved.get("pinch_max", defaults["pinch_max"]))
-        if pinch_max - pinch_min < PINCH_MIN_SPAN:
+        finite = all(math.isfinite(value) for value in (pinch_min, pinch_max))
+        if not finite or pinch_max - pinch_min < PINCH_MIN_SPAN:
             pinch_min, pinch_max = defaults["pinch_min"], defaults["pinch_max"]
+        brush_size = float(saved.get("brush_size", 8))
+        if not math.isfinite(brush_size):
+            brush_size = defaults["brush_size"]
         return {
-            "brush_size": min(max(float(saved.get("brush_size", 8)), MIN_BRUSH), MAX_BRUSH),
+            "brush_size": min(max(brush_size, MIN_BRUSH), MAX_BRUSH),
             "color_index": min(max(int(saved.get("color_index", 5)), 0), len(COLORS) - 1),
             "tutorial_seen": bool(saved.get("tutorial_seen", False)),
             "pinch_min": pinch_min, "pinch_max": pinch_max,

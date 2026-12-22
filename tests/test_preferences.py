@@ -40,6 +40,14 @@ class PreferenceTests(unittest.TestCase):
             self.assertEqual(settings["brush_size"], 40)
             self.assertEqual(settings["color_index"], 0)
 
+    def test_non_finite_numbers_use_safe_defaults(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "settings.json"
+            path.write_text(json.dumps({"brush_size": float("nan"), "pinch_min": float("inf")}), encoding="utf-8")
+            settings = load_settings(path)
+            self.assertEqual(settings["brush_size"], 8.0)
+            self.assertEqual((settings["pinch_min"], settings["pinch_max"]), (0.15, 1.0))
+
 
 if __name__ == "__main__":
     unittest.main()
