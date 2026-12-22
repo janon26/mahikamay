@@ -26,6 +26,12 @@ class PreferenceTests(unittest.TestCase):
             path.write_text("not json", encoding="utf-8")
             self.assertFalse(load_settings(path)["tutorial_seen"])
 
+    def test_non_object_settings_fall_back_to_defaults(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "settings.json"
+            path.write_text("[]", encoding="utf-8")
+            self.assertFalse(load_settings(path)["tutorial_seen"])
+
     def test_out_of_range_values_are_clamped(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "settings.json"

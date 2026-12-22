@@ -14,6 +14,8 @@ def load_settings(path=SETTINGS_FILE):
     try:
         with path.open(encoding="utf-8") as file:
             saved = json.load(file)
+        if not isinstance(saved, dict):
+            raise ValueError("settings must be an object")
         pinch_min = float(saved.get("pinch_min", defaults["pinch_min"]))
         pinch_max = float(saved.get("pinch_max", defaults["pinch_max"]))
         if pinch_max - pinch_min < PINCH_MIN_SPAN:
