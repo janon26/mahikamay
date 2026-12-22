@@ -30,6 +30,15 @@ class CameraTests(unittest.TestCase):
         cap.set.assert_not_called()
         cap.get.assert_not_called()
 
+    @patch("camera.cv2.VideoCapture")
+    def test_camera_setup_failure_is_released(self, video_capture):
+        cap = video_capture.return_value
+        cap.isOpened.return_value = True
+        cap.set.side_effect = RuntimeError("backend failure")
+        with self.assertRaisesRegex(RuntimeError, "backend failure"):
+            open_camera(1, (640, 480))
+        cap.release.assert_called_once()
+
     @patch("camera.open_camera")
     def test_reconnect_releases_old_capture(self, open_camera):
         from camera import reconnect_camera

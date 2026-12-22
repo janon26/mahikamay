@@ -6,10 +6,14 @@ def open_camera(index, size):
     if not cap.isOpened():
         cap.release()
         raise OSError(f"Could not open camera {index}")
-    cap.set(cv2.CAP_PROP_FRAME_WIDTH, size[0])
-    cap.set(cv2.CAP_PROP_FRAME_HEIGHT, size[1])
-    width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)) or size[0]
-    height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT)) or size[1]
+    try:
+        cap.set(cv2.CAP_PROP_FRAME_WIDTH, size[0])
+        cap.set(cv2.CAP_PROP_FRAME_HEIGHT, size[1])
+        width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)) or size[0]
+        height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT)) or size[1]
+    except Exception:
+        cap.release()
+        raise
     return cap, width, height
 
 
