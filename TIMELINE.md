@@ -74,7 +74,7 @@ Drop, in this order: the glow brush, the rainbow brush, recording, the tutorial 
 | Sun 20 Dec | Improve camera-disconnect recovery without restarting |
 | Mon 21 Dec | [Done] Add tests for camera reconnect and failed camera startup |
 | Tue 22 Dec | Capture a short demo GIF from a real webcam session |
-| Wed 23 Dec | Add a small session summary: strokes, recording status, and current background |
+| Wed 23 Dec | [Done] Add a small session summary: strokes, recording status, and current background |
 | Thu 24 Dec | Add configurable output folders for drawings and recordings |
 | Fri 25 Dec | Test and reduce memory growth during long sessions |
 | Sat 26 Dec | Add an export option for a flattened, non-transparent PNG |
