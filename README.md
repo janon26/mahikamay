@@ -29,6 +29,7 @@ MahiKamay turns a webcam feed into a magical drawing canvas. MediaPipe tracks yo
 - Show a first-run tutorial and a brief flash when the wand changes state.
 - Choose a camera with `--camera N` and get a readable error if it is unavailable.
 - Record the camera view and drawing overlay to an MP4 with `r`, and restart with `R`.
+- Show a live session summary with completed strokes, recording status, and background mode.
 
 ## Demo
 
@@ -44,6 +45,8 @@ wand state, and ink are all visible together. A typical session looks like:
 
 The small workflow graphic above is a lightweight preview for the README; the
 live camera view is intentionally local and is not uploaded by the app.
+
+The session summary appears beneath the wand status while the app is running.
 
 ## Quick start
 
