@@ -29,6 +29,7 @@ from rendering import background_frame, draw_glow, next_background, rainbow_colo
 from recorder import SessionRecorder
 from preferences import load_settings, save_settings
 from camera import open_camera, reconnect_camera
+from session_summary import format_summary
 
 since = {}  # when each gesture started being held
 
@@ -635,8 +636,8 @@ while True:
         cv2.putText(frame, f"FPS {fps:.0f}", (px(10), px(84)), cv2.FONT_HERSHEY_SIMPLEX, 0.6 * scale, fps_color, px(2), cv2.LINE_AA)
     label, label_color = ("WAND ON", (0, 255, 0)) if wand else ("WAND OFF", (0, 0, 255))
     cv2.putText(frame, label, (px(10), px(26)), cv2.FONT_HERSHEY_SIMPLEX, 0.65 * scale, label_color, px(1), cv2.LINE_AA)
-    if recorder.active:
-        cv2.putText(frame, "REC", (px(10), px(108)), cv2.FONT_HERSHEY_SIMPLEX, 0.6 * scale, (0, 0, 255), px(2), cv2.LINE_AA)
+    summary = format_summary(strokes, recorder.active, background_mode)
+    cv2.putText(frame, summary, (px(10), px(108)), cv2.FONT_HERSHEY_SIMPLEX, 0.45 * scale, (255, 255, 255), px(1), cv2.LINE_AA)
     if time.time() < save_message_until:
         cv2.putText(frame, save_message, (px(10), px(58)), cv2.FONT_HERSHEY_SIMPLEX, 0.6 * scale, (0, 255, 0), px(2), cv2.LINE_AA)
     draw_toggle_flash(frame, toggle_flash_until, toggle_flash_color)
