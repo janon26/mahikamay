@@ -18,6 +18,12 @@ class SessionSummaryTests(unittest.TestCase):
             "Strokes: 1  REC: on  Background: dark",
         )
 
+    def test_empty_session_is_explicit(self):
+        self.assertEqual(
+            format_summary([], False, "camera"),
+            "Strokes: 0  REC: off  Background: camera",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
