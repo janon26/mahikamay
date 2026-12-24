@@ -157,9 +157,9 @@ def shape_points(points):
     return None
 
 
-def save_drawing(canvas):
+def save_drawing(canvas, folder):
     """Save the ink as a transparent PNG, leaving the empty canvas transparent."""
-    drawings_dir = SETTINGS_FILE.parent / "drawings"
+    drawings_dir = Path(folder)
     drawings_dir.mkdir(exist_ok=True)
     filename = drawings_dir / f"drawing_{time.time_ns()}.png"
     alpha = np.where(canvas.any(axis=2), 255, 0).astype(np.uint8)
@@ -310,7 +310,7 @@ except OSError:
         "or try a different camera number with --camera N."
     )
     sys.exit(1)
-recorder = SessionRecorder(RECORDINGS_DIR, (width, height), RECORDING_FPS)
+recorder = SessionRecorder(args.recordings_dir, (width, height), RECORDING_FPS)
 scale = width / 640
 settings = load_settings()
 tutorial_seen = settings["tutorial_seen"]
@@ -714,7 +714,7 @@ while True:
         clear_drawing()
     if key == ord("s"):
         try:
-            save_drawing(canvas)
+            save_drawing(canvas, args.drawings_dir)
             save_message = "Saved!"
         except OSError:
             save_message = "Save failed"
