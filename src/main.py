@@ -4,6 +4,7 @@ import os
 import sys
 import time
 from collections import deque
+from pathlib import Path
 import cv2
 import numpy as np
 
@@ -16,7 +17,7 @@ from config import (
     SMOOTHING_POINTS, TOGGLE_SECS, FPS_WINDOW_SECS, FPS_SAMPLE_LIMIT, MIN_FPS, WINDOW,
     TUTORIAL_SECS, TOGGLE_FLASH_SECS,
     GLOW_RADIUS, GLOW_ALPHA, BACKGROUND_MODES,
-    RAINBOW_STEP, RECORDING_FPS, RECORDINGS_DIR,
+    RAINBOW_STEP, DRAWINGS_DIR, RECORDING_FPS, RECORDINGS_DIR,
     CAMERA_RETRY_DELAY_SECS,
 )
 from gestures import (
@@ -230,6 +231,8 @@ def parse_args():
         "--camera", type=int, default=CAMERA_INDEX,
         help=f"camera device number (default: {CAMERA_INDEX})",
     )
+    parser.add_argument("--drawings-dir", type=Path, default=DRAWINGS_DIR)
+    parser.add_argument("--recordings-dir", type=Path, default=RECORDINGS_DIR)
     return parser.parse_args()
 
 
