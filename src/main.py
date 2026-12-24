@@ -160,7 +160,7 @@ def shape_points(points):
 def save_drawing(canvas, folder):
     """Save the ink as a transparent PNG, leaving the empty canvas transparent."""
     drawings_dir = Path(folder)
-    drawings_dir.mkdir(exist_ok=True)
+    drawings_dir.mkdir(parents=True, exist_ok=True)
     filename = drawings_dir / f"drawing_{time.time_ns()}.png"
     alpha = np.where(canvas.any(axis=2), 255, 0).astype(np.uint8)
     image = np.dstack((canvas, alpha))
