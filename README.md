@@ -83,6 +83,12 @@ If your computer has more than one camera, choose one by device number:
 python src/main.py --camera 1
 ```
 
+Choose different output folders when launching the app:
+
+```bash
+python src/main.py --drawings-dir exports/drawings --recordings-dir exports/recordings
+```
+
 The tunable timings, gesture thresholds, brush sizes, and camera defaults are
 kept in [`src/config.py`](src/config.py). Local brush and colour preferences
 are saved separately in the ignored `settings.json` file.
@@ -137,8 +143,8 @@ Uncertain scribbles are left unchanged. Polished shapes remain undoable with `u`
 
 ## Saved files
 
-- Drawings are saved as transparent PNGs in `drawings/`.
-- Session recordings are saved as uniquely named MP4 files in `recordings/`; stopping a recording shows the full saved path.
+- Drawings are saved as transparent PNGs in `drawings/` by default; use `--drawings-dir` to choose another folder.
+- Session recordings are saved as uniquely named MP4 files in `recordings/` by default; use `--recordings-dir` to choose another folder. Stopping a recording shows the full saved path.
 - A failed recording start leaves no empty MP4 file behind.
 - Glow is a display-only effect; saved PNGs contain the original solid strokes.
 - Rainbow colours are stored per stroke segment, so undo, redo, mirroring, and saved PNGs preserve them.

@@ -220,8 +220,14 @@ def parse_args():
         "--camera", type=int, default=CAMERA_INDEX,
         help=f"camera device number (default: {CAMERA_INDEX})",
     )
-    parser.add_argument("--drawings-dir", type=Path, default=DRAWINGS_DIR)
-    parser.add_argument("--recordings-dir", type=Path, default=RECORDINGS_DIR)
+    parser.add_argument(
+        "--drawings-dir", type=Path, default=DRAWINGS_DIR,
+        help="folder for transparent PNG drawings",
+    )
+    parser.add_argument(
+        "--recordings-dir", type=Path, default=RECORDINGS_DIR,
+        help="folder for MP4 session recordings",
+    )
     return parser.parse_args()
 
 
