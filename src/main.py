@@ -28,6 +28,7 @@ from gestures import (
 from hand_tracker import HAND_LINES, HandTracker
 from rendering import background_frame, draw_glow, next_background, rainbow_color
 from recorder import SessionRecorder
+from outputs import save_drawing
 from preferences import load_settings, save_settings
 from camera import open_camera, reconnect_camera
 from session_summary import format_summary
@@ -155,18 +156,6 @@ def shape_points(points):
                 result.append((round(cx + x * cos_angle - y * sin_angle), round(cy + x * sin_angle + y * cos_angle)))
             return np.asarray(result, dtype=np.int32)
     return None
-
-
-def save_drawing(canvas, folder):
-    """Save the ink as a transparent PNG, leaving the empty canvas transparent."""
-    drawings_dir = Path(folder)
-    drawings_dir.mkdir(parents=True, exist_ok=True)
-    filename = drawings_dir / f"drawing_{time.time_ns()}.png"
-    alpha = np.where(canvas.any(axis=2), 255, 0).astype(np.uint8)
-    image = np.dstack((canvas, alpha))
-    if not cv2.imwrite(str(filename), image):
-        raise OSError("OpenCV could not write the drawing")
-    return filename
 
 
 def ring(frame, center, progress):
