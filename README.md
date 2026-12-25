@@ -150,6 +150,8 @@ Uncertain scribbles are left unchanged. Polished shapes remain undoable with `u`
 - Rainbow colours are stored per stroke segment, so undo, redo, mirroring, and saved PNGs preserve them.
 - Backgrounds are display-only; saved PNGs remain transparent ink.
 - Brush size and selected colour are stored locally in the ignored `settings.json` file.
+- Undo history keeps the newest 500 actions so long sessions do not retain an
+  unbounded number of completed strokes.
 - Camera access and hand tracking remain local to your computer.
 
 ## Troubleshooting
