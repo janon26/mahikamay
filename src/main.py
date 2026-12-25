@@ -19,6 +19,7 @@ from config import (
     GLOW_RADIUS, GLOW_ALPHA, BACKGROUND_MODES,
     RAINBOW_STEP, DRAWINGS_DIR, RECORDING_FPS, RECORDINGS_DIR,
     CAMERA_RETRY_DELAY_SECS,
+    MAX_HISTORY_ACTIONS,
 )
 from gestures import (
     eraser_pose, fingers_down, fist_pose, index_fully_extended,
@@ -32,6 +33,7 @@ from outputs import save_drawing
 from preferences import load_settings, save_settings
 from camera import open_camera, reconnect_camera
 from session_summary import format_summary
+from history import append_action
 
 since = {}  # when each gesture started being held
 
@@ -92,7 +94,7 @@ def redraw_canvas(canvas, actions):
 
 
 def add_action(action):
-    strokes.append(action)
+    append_action(strokes, action, MAX_HISTORY_ACTIONS)
     redo_actions.clear()
 
 
