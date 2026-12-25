@@ -27,6 +27,14 @@ class HistoryTests(unittest.TestCase):
 
         self.assertEqual(actions, [])
 
+    def test_long_session_keeps_a_fixed_history_size(self):
+        actions = []
+        for number in range(10_000):
+            append_action(actions, number, 500)
+
+        self.assertEqual(len(actions), 500)
+        self.assertEqual(actions[0], 9_500)
+
 
 if __name__ == "__main__":
     unittest.main()
