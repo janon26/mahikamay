@@ -21,6 +21,12 @@ class HistoryTests(unittest.TestCase):
 
         self.assertEqual(actions, ["first", "second"])
 
+    def test_nonpositive_limit_clears_history(self):
+        actions = ["old"]
+        append_action(actions, "new", 0)
+
+        self.assertEqual(actions, [])
+
 
 if __name__ == "__main__":
     unittest.main()
