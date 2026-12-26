@@ -593,7 +593,8 @@ while True:
         tip_history.clear()
         prev = None
 
-    frame = background_frame(frame, background_mode)
+    export_background = background_frame(frame, background_mode)
+    frame = export_background.copy()
     drawn = canvas.any(axis=2)
     frame[drawn] = canvas[drawn]
     if show_glow:
@@ -716,6 +717,13 @@ while True:
             save_message = "Saved!"
         except OSError:
             save_message = "Save failed"
+        save_message_until = time.time() + 1.5
+    if key == ord("e"):
+        try:
+            save_flattened(canvas, export_background, args.drawings_dir)
+            save_message = "Exported!"
+        except OSError:
+            save_message = "Export failed"
         save_message_until = time.time() + 1.5
     if key == ord("["):
         eraser_size = max(MIN_ERASER, eraser_size - ERASER_STEP)
