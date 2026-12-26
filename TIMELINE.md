@@ -77,7 +77,7 @@ Drop, in this order: the glow brush, the rainbow brush, recording, the tutorial 
 | Wed 23 Dec | [Done] Add a small session summary: strokes, recording status, and current background |
 | Thu 24 Dec | [Done] Add configurable output folders for drawings and recordings |
 | Fri 25 Dec | [Done] Test and reduce memory growth during long sessions |
-| Sat 26 Dec | Add an export option for a flattened, non-transparent PNG |
+| Sat 26 Dec | [Done] Add an export option for a flattened, non-transparent PNG |
 | Sun 27 Dec | Improve shape-polishing feedback with a visible hold-progress indicator |
 | Mon 28 Dec | Add a reset-preferences option or `--reset-settings` flag |
 | Tue 29 Dec | Run a usability pass with a first-time user |
