@@ -41,6 +41,7 @@ class OutputTests(unittest.TestCase):
         self.assertEqual(image.shape, (1, 2, 3))
         np.testing.assert_array_equal(image[0, 0], (9, 9, 9))
         np.testing.assert_array_equal(image[0, 1], (1, 2, 3))
+        np.testing.assert_array_equal(background, np.full((1, 2, 3), 9, dtype=np.uint8))
 
 
 if __name__ == "__main__":
