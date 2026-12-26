@@ -16,3 +16,16 @@ def save_drawing(canvas, folder):
     if not cv2.imwrite(str(filename), np.dstack((canvas, alpha))):
         raise OSError("OpenCV could not write the drawing")
     return filename
+
+
+def save_flattened(canvas, background, folder):
+    """Save the ink composited onto a solid, non-transparent background."""
+    folder = Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    filename = folder / f"drawing_{time.time_ns()}.png"
+    flattened = background.copy()
+    ink = canvas.any(axis=2)
+    flattened[ink] = canvas[ink]
+    if not cv2.imwrite(str(filename), flattened):
+        raise OSError("OpenCV could not write the flattened drawing")
+    return filename
