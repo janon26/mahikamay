@@ -29,7 +29,7 @@ from gestures import (
 from hand_tracker import HAND_LINES, HandTracker
 from rendering import background_frame, draw_glow, next_background, rainbow_color
 from recorder import SessionRecorder
-from outputs import save_drawing
+from outputs import save_drawing, save_flattened
 from preferences import load_settings, save_settings
 from camera import open_camera, reconnect_camera
 from session_summary import format_summary
@@ -193,6 +193,7 @@ HELP = [
     "UNDO: u = remove the last stroke",
     "REDO: y = restore the last undone action",
     "SAVE: s = transparent PNG",
+    "EXPORT: e = flattened PNG",
     "GLOW: g = soft halo",
     "RAINBOW: w = toggle colour cycling",
     "BACKGROUND: b = camera / dark / whiteboard",
