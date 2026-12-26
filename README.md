@@ -120,6 +120,7 @@ For brush and eraser sizing, hold the desired pinch position steady until the co
 | `Space` | Clear the canvas |
 | `c` | Clear the canvas |
 | `s` | Save a transparent PNG to `drawings/` |
+| `e` | Export a flattened PNG using the current background |
 | `g` | Show / hide the glow halo |
 | `w` | Toggle rainbow brush mode |
 | `b` | Cycle camera / dark / whiteboard background |
@@ -144,6 +145,7 @@ Uncertain scribbles are left unchanged. Polished shapes remain undoable with `u`
 ## Saved files
 
 - Drawings are saved as transparent PNGs in `drawings/` by default; use `--drawings-dir` to choose another folder.
+- Press `e` to export the current drawing as a flattened, non-transparent PNG on the active camera, dark, or whiteboard background.
 - Session recordings are saved as uniquely named MP4 files in `recordings/` by default; use `--recordings-dir` to choose another folder. Stopping a recording shows the full saved path.
 - A failed recording start leaves no empty MP4 file behind.
 - Glow is a display-only effect; saved PNGs contain the original solid strokes.
