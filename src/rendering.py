@@ -39,8 +39,8 @@ def draw_glow(frame, segments, radius=18, alpha=0.45):
     cv2.addWeighted(frame, 1.0, halo, alpha, 0, frame)
 
 
-def draw_hold_progress(frame, center, progress, radius=35, color=(0, 255, 255)):
+def draw_hold_progress(frame, center, progress, radius=35, color=(0, 255, 255), thickness=4):
     """Draw a compact arc showing progress toward a held gesture."""
     progress = max(0.0, min(float(progress), 1.0))
     if progress:
-        cv2.ellipse(frame, center, (radius, radius), -90, 0, 360 * progress, color, 4, cv2.LINE_AA)
+        cv2.ellipse(frame, center, (radius, radius), -90, 0, 360 * progress, color, thickness, cv2.LINE_AA)

@@ -161,7 +161,7 @@ def shape_points(points):
 
 
 def ring(frame, center, progress):
-    draw_hold_progress(frame, center, progress, px(35), (0, 255, 255))
+    draw_hold_progress(frame, center, progress, px(35), (0, 255, 255), px(4))
 
 
 def arc(r, a0, a1, h):
