@@ -27,7 +27,7 @@ from gestures import (
     pinch_ratio, pinch_size, valid_pinch_bounds,
 )
 from hand_tracker import HAND_LINES, HandTracker
-from rendering import background_frame, draw_glow, next_background, rainbow_color
+from rendering import background_frame, draw_glow, draw_hold_progress, next_background, rainbow_color
 from recorder import SessionRecorder
 from outputs import save_drawing, save_flattened
 from preferences import load_settings, save_settings
@@ -161,7 +161,7 @@ def shape_points(points):
 
 
 def ring(frame, center, progress):
-    cv2.ellipse(frame, center, (px(35), px(35)), -90, 0, 360 * progress, (0, 255, 255), px(4), cv2.LINE_AA)
+    draw_hold_progress(frame, center, progress, px(35), (0, 255, 255))
 
 
 def arc(r, a0, a1, h):
