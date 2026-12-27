@@ -6,7 +6,9 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from rendering import background_frame, draw_glow, next_background, rainbow_color  # noqa: E402
+from rendering import (  # noqa: E402
+    background_frame, draw_glow, draw_hold_progress, next_background, rainbow_color,
+)
 
 
 class RenderingTests(unittest.TestCase):
@@ -45,6 +47,14 @@ class RenderingTests(unittest.TestCase):
     def test_empty_strokes_are_a_noop(self):
         frame = np.zeros((10, 10, 3), dtype=np.uint8)
         draw_glow(frame, [], (0, 0, 255))
+        self.assertEqual(frame.max(), 0)
+
+    def test_hold_progress_draws_only_a_clamped_arc(self):
+        frame = np.zeros((80, 80, 3), dtype=np.uint8)
+        draw_hold_progress(frame, (40, 40), 2)
+        self.assertGreater(frame.max(), 0)
+        frame[:] = 0
+        draw_hold_progress(frame, (40, 40), 0)
         self.assertEqual(frame.max(), 0)
 
 
