@@ -530,6 +530,8 @@ while True:
         pt = mirror_point(pt)
     cursor = None
     shape_waiting = False
+    shape_progress = 0.0
+    shape_progress_center = None
     if shape_locked and pt:
         if shape_anchor and math.dist(pt, shape_anchor) > max(px(24), px(SHAPE_MIN_SIZE)):
             shape_locked = False
@@ -563,6 +565,8 @@ while True:
             close_radius = max(px(24), px(SHAPE_MIN_SIZE))
             if math.dist(smooth_pt, start_point) <= close_radius:
                 shape_hold_since = shape_hold_since or time.time()
+                shape_progress = min((time.time() - shape_hold_since) / SHAPE_HOLD_SECS, 1)
+                shape_progress_center = start_point
                 if time.time() - shape_hold_since >= SHAPE_HOLD_SECS:
                     clean_points = shape_points(current_points)
                     if clean_points is not None:
@@ -577,6 +581,7 @@ while True:
                         shape_locked = True
                         shape_anchor = start_point
                         shape_hold_since = None
+                        shape_progress = 0.0
                         current_points = []
                         prev = None
             else:
@@ -623,6 +628,8 @@ while True:
     if cursor:
         cursor_color = rainbow_color(rainbow_hue) if rainbow_mode else ink
         cv2.circle(frame, cursor, max(int(brush / 2), 1), cursor_color, cv2.FILLED, cv2.LINE_AA)
+    if shape_progress_center:
+        ring(frame, shape_progress_center, shape_progress)
     if toggle:
         ring(frame, right[9], toggle)
     if 0 < clear < 1:
