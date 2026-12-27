@@ -138,7 +138,7 @@ For brush and eraser sizing, hold the desired pinch position steady until the co
 
 ## Shape polishing
 
-Draw a triangle, rectangle, circle, or oval as one continuous stroke. Return near the starting point and hold for about one second. When the shape is recognized confidently, MahiKamay replaces the rough stroke with a cleaner geometric version while preserving its colour and brush thickness.
+Draw a triangle, rectangle, circle, or oval as one continuous stroke. Return near the starting point and hold for about one second; a progress ring shows when polishing will trigger. When the shape is recognized confidently, MahiKamay replaces the rough stroke with a cleaner geometric version while preserving its colour and brush thickness.
 
 Uncertain scribbles are left unchanged. Polished shapes remain undoable with `u`.
 
