@@ -565,9 +565,10 @@ while True:
             close_radius = max(px(24), px(SHAPE_MIN_SIZE))
             if math.dist(smooth_pt, start_point) <= close_radius:
                 shape_hold_since = shape_hold_since or time.time()
-                shape_progress = min((time.time() - shape_hold_since) / SHAPE_HOLD_SECS, 1)
+                held_for = now - shape_hold_since
+                shape_progress = min(held_for / SHAPE_HOLD_SECS, 1)
                 shape_progress_center = start_point
-                if time.time() - shape_hold_since >= SHAPE_HOLD_SECS:
+                if held_for >= SHAPE_HOLD_SECS:
                     clean_points = shape_points(current_points)
                     if clean_points is not None:
                         color = current_stroke[0][2] if current_stroke else ink
@@ -584,6 +585,9 @@ while True:
                         shape_progress = 0.0
                         current_points = []
                         prev = None
+                    else:
+                        shape_hold_since = None
+                        shape_progress = 0.0
             else:
                 shape_hold_since = None
     else:
