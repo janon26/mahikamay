@@ -51,3 +51,8 @@ def save_settings(brush_size, color_index, tutorial_seen=True,
         temporary.replace(path)
     except OSError:
         temporary.unlink(missing_ok=True)
+
+
+def reset_settings(path=SETTINGS_FILE):
+    """Restore the first-run preferences at the requested path."""
+    save_settings(8.0, 5, False, PINCH_DEFAULT_MIN, PINCH_DEFAULT_MAX, path)

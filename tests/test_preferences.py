@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from preferences import load_settings, save_settings  # noqa: E402
+from preferences import load_settings, reset_settings, save_settings  # noqa: E402
 
 
 class PreferenceTests(unittest.TestCase):
@@ -47,6 +47,16 @@ class PreferenceTests(unittest.TestCase):
             settings = load_settings(path)
             self.assertEqual(settings["brush_size"], 8.0)
             self.assertEqual((settings["pinch_min"], settings["pinch_max"]), (0.15, 1.0))
+
+    def test_reset_restores_first_run_preferences(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "settings.json"
+            save_settings(17, 2, True, 0.2, 0.9, path)
+            reset_settings(path)
+            self.assertEqual(load_settings(path), {
+                "brush_size": 8.0, "color_index": 5, "tutorial_seen": False,
+                "pinch_min": 0.15, "pinch_max": 1.0,
+            })
 
 
 if __name__ == "__main__":
