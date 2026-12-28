@@ -30,7 +30,7 @@ from hand_tracker import HAND_LINES, HandTracker
 from rendering import background_frame, draw_glow, draw_hold_progress, next_background, rainbow_color
 from recorder import SessionRecorder
 from outputs import save_drawing, save_flattened
-from preferences import load_settings, save_settings
+from preferences import load_settings, reset_settings, save_settings
 from camera import open_camera, reconnect_camera
 from session_summary import format_summary
 from history import append_action
@@ -231,6 +231,10 @@ def parse_args():
         "--recordings-dir", type=Path, default=RECORDINGS_DIR,
         help="folder for MP4 session recordings",
     )
+    parser.add_argument(
+        "--reset-settings", action="store_true",
+        help="restore default brush, colour, tutorial, and pinch settings",
+    )
     return parser.parse_args()
 
 
@@ -299,6 +303,9 @@ def draw_toggle_flash(frame, until, color):
 
 
 args = parse_args()
+if args.reset_settings:
+    reset_settings()
+    print("Preferences reset to defaults.")
 try:
     cap, width, height = open_camera(args.camera, CAMERA_SIZE)
 except OSError:
