@@ -89,6 +89,12 @@ Choose different output folders when launching the app:
 python src/main.py --drawings-dir exports/drawings --recordings-dir exports/recordings
 ```
 
+To restore the default brush, colour, tutorial, and pinch preferences:
+
+```bash
+python src/main.py --reset-settings
+```
+
 The tunable timings, gesture thresholds, brush sizes, and camera defaults are
 kept in [`src/config.py`](src/config.py). Local brush and colour preferences
 are saved separately in the ignored `settings.json` file.
