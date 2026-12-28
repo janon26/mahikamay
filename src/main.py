@@ -1,10 +1,8 @@
-import argparse
 import math
 import os
 import sys
 import time
 from collections import deque
-from pathlib import Path
 import cv2
 import numpy as np
 
@@ -34,6 +32,7 @@ from preferences import load_settings, reset_settings, save_settings
 from camera import open_camera, reconnect_camera
 from session_summary import format_summary
 from history import append_action
+from cli import parse_args
 
 since = {}  # when each gesture started being held
 
@@ -215,27 +214,6 @@ TUTORIAL = [
     "Press ? or hover the bottom-left icon for help.",
 ]
 mouse = (-1, -1)
-
-
-def parse_args():
-    parser = argparse.ArgumentParser(description="Draw in the air with hand gestures.")
-    parser.add_argument(
-        "--camera", type=int, default=CAMERA_INDEX,
-        help=f"camera device number (default: {CAMERA_INDEX})",
-    )
-    parser.add_argument(
-        "--drawings-dir", type=Path, default=DRAWINGS_DIR,
-        help="folder for transparent PNG drawings",
-    )
-    parser.add_argument(
-        "--recordings-dir", type=Path, default=RECORDINGS_DIR,
-        help="folder for MP4 session recordings",
-    )
-    parser.add_argument(
-        "--reset-settings", action="store_true",
-        help="restore default brush, colour, tutorial, and pinch settings",
-    )
-    return parser.parse_args()
 
 
 def on_mouse(event, x, y, flags, param):
