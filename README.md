@@ -48,6 +48,13 @@ live camera view is intentionally local and is not uploaded by the app.
 
 The session summary appears beneath the wand status while the app is running.
 
+### First session
+
+1. Start the app and wait for the camera image and the welcome guide.
+2. Hold a right fist until the wand says `WAND ON`, then point with the right index finger.
+3. Press `s` to save a transparent drawing, or `e` to save it on the current background.
+4. Look for the filename in the on-screen confirmation; files go to `drawings/` by default.
+
 ## Quick start
 
 MahiKamay works best with Python 3.11 or 3.12 because computer-vision packages may lag behind the newest Python releases.
@@ -174,6 +181,7 @@ Uncertain scribbles are left unchanged. Polished shapes remain undoable with `u`
   drawing when it reconnects; press `R` to restart the camera and tracking loop
   manually if needed.
 - Press `q` to close the application.
+- If you are unsure what to try, press `t` to replay the guide or hover the `?` icon for controls.
 
 ## Project layout
 
