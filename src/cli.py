@@ -5,7 +5,13 @@ from config import CAMERA_INDEX, DRAWINGS_DIR, RECORDINGS_DIR
 
 
 def parse_args(argv=None):
-    parser = argparse.ArgumentParser(description="Draw in the air with hand gestures.")
+    parser = argparse.ArgumentParser(
+        description="Draw in the air with hand gestures.",
+        epilog=(
+            "Examples: python src/main.py --camera 1 | "
+            "python src/main.py --drawings-dir exports/drawings"
+        ),
+    )
     parser.add_argument(
         "--camera", type=int, default=CAMERA_INDEX,
         help=f"camera device number (default: {CAMERA_INDEX})",

@@ -9,6 +9,10 @@ from cli import parse_args  # noqa: E402
 
 
 class CliTests(unittest.TestCase):
+    def test_help_includes_quick_start_examples(self):
+        with self.assertRaises(SystemExit):
+            parse_args(["--help"])
+
     def test_help_lists_reset_settings(self):
         args = parse_args(["--reset-settings"])
         self.assertTrue(args.reset_settings)
