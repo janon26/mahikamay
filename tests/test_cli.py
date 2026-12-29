@@ -1,6 +1,8 @@
 import io
 from contextlib import redirect_stdout
+import tempfile
 import unittest
+from pathlib import Path
 from pathlib import Path
 
 
@@ -20,6 +22,18 @@ class CliTests(unittest.TestCase):
     def test_help_lists_reset_settings(self):
         args = parse_args(["--reset-settings"])
         self.assertTrue(args.reset_settings)
+
+    def test_first_run_options_keep_camera_and_output_choices(self):
+        with tempfile.TemporaryDirectory() as folder:
+            drawings = Path(folder) / "drawings"
+            recordings = Path(folder) / "recordings"
+            args = parse_args([
+                "--camera", "2", "--drawings-dir", str(drawings),
+                "--recordings-dir", str(recordings),
+            ])
+        self.assertEqual(args.camera, 2)
+        self.assertEqual(args.drawings_dir, drawings)
+        self.assertEqual(args.recordings_dir, recordings)
 
 
 if __name__ == "__main__":
