@@ -211,7 +211,8 @@ TUTORIAL = [
     "Hold a right fist to switch the wand on.",
     "Point with your right index finger to draw.",
     "Pinch with your left hand to change brush size.",
-    "Press ? or hover the bottom-left icon for help.",
+    "Press s to save a transparent PNG, or e for a flat PNG.",
+    "Press ? or hover the bottom-left icon for more help.",
 ]
 mouse = (-1, -1)
 
@@ -656,7 +657,7 @@ while True:
         try:
             if recorder.active:
                 path = recorder.stop()
-                save_message = f"Recording saved to: {path}"
+                save_message = f"Recording saved: {path.name}"
             else:
                 recorder.start()
                 save_message = "Recording on"
@@ -709,15 +710,15 @@ while True:
         clear_drawing()
     if key == ord("s"):
         try:
-            save_drawing(canvas, args.drawings_dir)
-            save_message = "Saved!"
+            path = save_drawing(canvas, args.drawings_dir)
+            save_message = f"Saved: {path.name}"
         except OSError:
             save_message = "Save failed"
         save_message_until = time.time() + 1.5
     if key == ord("e"):
         try:
-            save_flattened(canvas, export_background, args.drawings_dir)
-            save_message = "Exported!"
+            path = save_flattened(canvas, export_background, args.drawings_dir)
+            save_message = f"Exported: {path.name}"
         except OSError:
             save_message = "Export failed"
         save_message_until = time.time() + 1.5
