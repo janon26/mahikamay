@@ -81,4 +81,4 @@ Drop, in this order: the glow brush, the rainbow brush, recording, the tutorial 
 | Sun 27 Dec | [Done] Improve shape-polishing feedback with a visible hold-progress indicator |
 | Mon 28 Dec | [Done] Add a reset-preferences option or `--reset-settings` flag |
 | Tue 29 Dec | [Done] Run a usability pass with a first-time user: clarify the first-run guide, save/export feedback, CLI examples, and recovery steps |
-| Wed 30 Dec | Update the README with the demo GIF, limitations, and troubleshooting |
+| Wed 30 Dec | [Done] Update the README with the local demo workflow, limitations, and troubleshooting; webcam footage remains local |
