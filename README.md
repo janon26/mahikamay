@@ -182,17 +182,14 @@ Uncertain scribbles are left unchanged. Polished shapes remain undoable with `u`
 
 ## Troubleshooting
 
-- Make sure the webcam is connected and available to Python.
-- If the default camera cannot be opened, try `python src/main.py --camera 1`
-  (or another device number). The application prints a helpful error instead
-  of starting without a camera.
-- Use a well-lit background with your hand clearly visible.
-- If MediaPipe cannot be installed, use Python 3.11 or 3.12.
-- If the camera disconnects, MahiKamay retries it automatically and keeps the
-  drawing when it reconnects; press `R` to restart the camera and tracking loop
-  manually if needed.
+- **No camera:** connect the webcam, then try `python src/main.py --camera 1`
+  (or another device number). Startup reports the selected camera if it fails.
+- **Tracking is poor:** improve the lighting, keep your hand inside the frame,
+  and use Python 3.11 or 3.12 if MediaPipe will not install.
+- **Camera disconnected:** wait for the automatic retry; press `R` to retry the
+  camera and tracking loop immediately if needed.
+- **Unclear controls:** press `t` to replay the guide or hover the `?` icon.
 - Press `q` to close the application.
-- If you are unsure what to try, press `t` to replay the guide or hover the `?` icon for controls.
 
 ## Project layout
 
