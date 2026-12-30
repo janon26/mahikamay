@@ -171,6 +171,15 @@ Uncertain scribbles are left unchanged. Polished shapes remain undoable with `u`
   unbounded number of completed strokes.
 - Camera access and hand tracking remain local to your computer.
 
+## Limitations
+
+- A physical webcam is required for drawing and recording; automated checks do
+  not replace the final hands-on gesture pass.
+- Camera recovery retries the capture, but an unavailable device still needs a
+  reconnect or an application restart with `R`.
+- MP4 output depends on the OpenCV codec available on the host machine.
+- Shape polishing only changes one continuous, confidently closed stroke.
+
 ## Troubleshooting
 
 - Make sure the webcam is connected and available to Python.
