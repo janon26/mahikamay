@@ -43,8 +43,10 @@ wand state, and ink are all visible together. A typical session looks like:
 
 ![MahiKamay drawing workflow](docs/demo.svg)
 
-The small workflow graphic above is a lightweight preview for the README; the
-live camera view is intentionally local and is not uploaded by the app.
+The small workflow graphic above is a lightweight preview for the README. A
+webcam GIF is not checked in: camera frames stay local, and the repository does
+not include a recorded session. To capture one locally, press `r` during a
+short session and convert the resulting MP4 with your preferred video tool.
 
 The session summary appears beneath the wand status while the app is running.
 
